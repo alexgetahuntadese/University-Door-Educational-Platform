@@ -37,45 +37,45 @@ type MenuDef = {
 
 const menuItems: MenuDef[] = [
   {
-    title: "Grades",
+    title: "Grade 9–12 Lessons & Quizzes",
     route: "/grades",
-    description: "Pick your grade and dive into subjects, chapters, and quizzes.",
+    description: "Choose an Ethiopian school grade to explore subjects, chapter lessons, and interactive practice quizzes.",
     icon: GraduationCap,
     gridClass: "lg:col-span-2 min-h-[200px]",
     surface:
       "border-cyan-500/35 bg-gradient-to-br from-cyan-500/20 via-slate-950/80 to-slate-950 hover:border-cyan-400/55 hover:shadow-cyan-500/15",
   },
   {
-    title: "Notes",
+    title: "Study Notes by Grade",
     route: "/notes",
-    description: "Curated notes by subject — read and revise faster.",
+    description: "Review concise subject notes for Grades 9–12 and revise key topics at your own pace.",
     icon: NotebookPen,
     gridClass: "lg:col-span-2 min-h-[200px]",
     surface:
       "border-emerald-500/35 bg-gradient-to-br from-emerald-500/15 via-slate-950/90 to-slate-950 hover:border-emerald-400/50",
   },
   {
-    title: "Matric",
+    title: "Ethiopian Matric Past Papers",
     route: "/matric",
-    description: "Past papers and exam streams in one place.",
+    description: "Practice Ethiopian university entrance exam papers by year, stream, and subject.",
     icon: Trophy,
     gridClass: "lg:col-span-2 min-h-[200px]",
     surface:
       "border-violet-500/35 bg-gradient-to-br from-violet-500/18 via-slate-950/90 to-slate-950 hover:border-violet-400/50",
   },
   {
-    title: "Exam Room",
+    title: "Timed Online Exam Practice",
     route: "/exam-room",
-    description: "Timed practice on our Exam Room.",
+    description: "Build exam readiness with timed practice sessions in the online Exam Room.",
     icon: DoorOpen,
     gridClass: "lg:col-span-2 min-h-[200px]",
     surface:
       "border-rose-500/40 bg-gradient-to-br from-rose-500/18 via-slate-950/90 to-slate-950 hover:border-rose-400/55",
   },
   {
-    title: "2018 Predicted Matric",
+    title: "Predicted Ethiopian Matric Questions",
     route: "/predicted-matric",
-    description: "High-probability predicted questions for the next matric exam.",
+    description: "Review predicted matric questions by stream and subject, then test your knowledge.",
     icon: LineChart,
     gridClass: "lg:col-span-2 min-h-[220px]",
     cardVariant: "predicted",
@@ -83,9 +83,9 @@ const menuItems: MenuDef[] = [
       "border-violet-400/55 bg-gradient-to-br from-fuchsia-600/25 via-violet-900/90 to-indigo-950 hover:border-fuchsia-300/70 hover:from-fuchsia-500/30 hover:via-violet-800/95 hover:shadow-[0_0_40px_-4px_rgba(167,139,250,0.35)]",
   },
   {
-    title: "Career",
+    title: "Career Guidance for Students",
     route: "/career-simulator",
-    description: "Explore paths and choices beyond the classroom.",
+    description: "Explore career paths and plan your next steps after secondary school.",
     icon: Briefcase,
     gridClass: "lg:col-span-2 min-h-[200px]",
     surface:
@@ -197,7 +197,7 @@ const Index = () => {
                 to="/grades"
                 className="rounded-full bg-gradient-to-r from-amber-500 to-orange-500 px-3 py-1.5 text-xs font-semibold text-amber-950 shadow-md shadow-amber-900/30 transition-transform hover:scale-[1.02] sm:px-4 sm:text-sm"
               >
-                Explore
+                Explore Study Resources
               </Link>
             </nav>
           </div>
@@ -223,21 +223,21 @@ const Index = () => {
                   </span>
                 </h1>
                 <p className="mt-8 max-w-xl text-pretty text-base leading-relaxed text-white/55 md:text-lg">
-                  SuccessDoor is an Ethiopian matric exam preparation platform designed to help Grade 9–12 students prepare for the Ethiopian University Entrance Exam (EUEE). It provides past papers, quizzes, notes, and practice tests to improve exam performance.
+                  Simple Road helps Ethiopian students in Grades 9–12 prepare for the Ethiopian University Entrance Examination (EUEE) with matric past papers, study notes, interactive quizzes, and practice exams.
                 </p>
                 <div className="mt-10 flex flex-wrap items-center gap-4">
                   <Link
                     to="/grades"
                     className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-900 shadow-xl transition-transform hover:scale-[1.02] hover:bg-amber-50"
                   >
-                    Get Started
+                    Browse Grade 9–12 Lessons and Quizzes
                     <ArrowUpRight className="h-4 w-4" aria-hidden />
                   </Link>
                   <Link
                     to="/matric"
                     className="text-sm font-medium text-amber-200/90 underline decoration-amber-500/40 underline-offset-4 transition-colors hover:text-amber-100"
                   >
-                    Go to Matric exams
+                    Practice Ethiopian Matric Past Papers
                   </Link>
                 </div>
 
@@ -259,7 +259,7 @@ const Index = () => {
                         </p>
                       </div>
                       <div className="mt-4 flex items-center gap-2 text-cyan-300/70">
-                        <span className="text-sm font-medium">Enter as Student</span>
+                        <span className="text-sm font-medium">Explore Grade 9–12 Lessons and Quizzes</span>
                         <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                       </div>
                     </div>
@@ -453,7 +453,7 @@ const Index = () => {
                   to="/contact"
                   className="mt-2 inline-flex w-fit items-center gap-2 text-sm font-semibold text-amber-200 underline decoration-amber-500/40 underline-offset-4 hover:text-white md:mt-0"
                 >
-                  Full contact page
+                  Contact Simple Road for Student Support
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </div>

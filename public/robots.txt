@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://successdoor.vercel.app/sitemap.xml
+Sitemap: https://ethiomatric.com.et/sitemap.xml

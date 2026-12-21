@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { ArrowLeft, Download, Calendar, BookOpen, FileText, GraduationCap, CheckCircle, TrendingUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -7,7 +7,6 @@ import StarField from '@/components/StarField';
 import { usePageTitle } from '@/hooks/usePageTitle';
 
 const PastPapersEthiopiaPage = () => {
-  const navigate = useNavigate();
   usePageTitle('Past Papers Ethiopia');
 
   const years = [
@@ -35,13 +34,14 @@ const PastPapersEthiopiaPage = () => {
       <TopBar />
 
       <div className="max-w-4xl mx-auto relative z-10">
-        <Button
+        <Button asChild
           variant="ghost"
-          onClick={() => navigate('/')}
           className="text-white/70 hover:text-white hover:bg-white/5 mb-8 transition-colors"
         >
+          <Link to="/">
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Back to Home
+          Simple Road Home
+          </Link>
         </Button>
 
         <div className="mb-8">
@@ -184,19 +184,14 @@ const PastPapersEthiopiaPage = () => {
           </Card>
 
           <div className="flex gap-4 mt-8">
-            <Button
-              onClick={() => navigate('/matric')}
-              className="flex-1 bg-gradient-to-r from-amber-500 to-orange-500 text-white"
-            >
+            <Button asChild className="flex-1 bg-gradient-to-r from-amber-500 to-orange-500 text-white">
+              <Link to="/matric">
               <Download className="h-4 w-4 mr-2" />
-              Practice Past Papers
+              Open Ethiopian Matric Past Papers
+              </Link>
             </Button>
-            <Button
-              onClick={() => navigate('/predicted-matric')}
-              variant="outline"
-              className="flex-1 border-white/20 text-white hover:bg-white/10"
-            >
-              Try Predicted Questions
+            <Button asChild variant="outline" className="flex-1 border-white/20 text-white hover:bg-white/10">
+              <Link to="/predicted-matric">Practice Predicted Matric Questions</Link>
             </Button>
           </div>
         </div>

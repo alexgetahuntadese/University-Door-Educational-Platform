@@ -4,6 +4,10 @@
       "handle": "filesystem"
     },
     {
+      "src": "/(grades|notes|matric|predicted-matric|exam-room|career-simulator|books|contact|ethiopian-matric-exam|grade-12-euee-exam|past-papers-ethiopia)/?",
+      "dest": "/seo-pages/$1.html"
+    },
+    {
       "src": "/.*",
       "dest": "/index.html"
     }

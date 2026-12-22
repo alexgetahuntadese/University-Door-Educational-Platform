@@ -20,6 +20,7 @@ import type { LucideIcon } from "lucide-react";
 import { customerContacts } from "@/lib/contactsData";
 import StarField from "@/components/StarField";
 import { useAuth } from "@/hooks/useAuth";
+import { usePageTitle } from "@/hooks/usePageTitle";
 
 type MenuDef = {
   title: string;
@@ -98,6 +99,7 @@ const PAGE_BG = "#10081f"; /* deep violet base — matches predicted tile */
 const fadeUp = { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 } };
 
 const Index = () => {
+  usePageTitle("Ethiopian Matric Exam Prep, Notes & Past Papers", "Prepare for Ethiopia’s university entrance exam with Grade 9–12 study notes, quizzes, matric past papers and career guidance.");
   const { isTeacher, isAdmin, isAuthenticated } = useAuth();
   const isTeacherOrAdmin = isTeacher || isAdmin;
   const items = isTeacher || isAdmin
@@ -432,6 +434,12 @@ const Index = () => {
                   );
                 })}
               </div>
+              <nav aria-label="Exam guides" className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-amber-200">
+                <Link to="/ethiopian-matric-exam" className="underline underline-offset-4">Ethiopian Matric Exam Guide</Link>
+                <Link to="/grade-12-euee-exam" className="underline underline-offset-4">Grade 12 EUEE Exam Guide</Link>
+                <Link to="/past-papers-ethiopia" className="underline underline-offset-4">Ethiopian Past Papers Guide</Link>
+                <Link to="/books" className="underline underline-offset-4">Textbooks by Grade</Link>
+              </nav>
             </div>
           </section>
 

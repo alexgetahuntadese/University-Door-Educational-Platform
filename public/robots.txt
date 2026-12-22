@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://ethiomatric.com.et/sitemap.xml
+Sitemap: https://www.ethiomatric.com.et/sitemap.xml

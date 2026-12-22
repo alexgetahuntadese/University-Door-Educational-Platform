@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const SITE_URL = 'https://ethiomatric.com.et';
+const SITE_URL = 'https://www.ethiomatric.com.et';
 
 const pageDescriptions: Record<string, string> = {
   'Career Simulator': 'Explore career paths, compare interests, and plan possible next steps after secondary school with Simple Road career guidance.',

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, BookOpen, Trophy, Sparkles, GraduationCap } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -81,9 +82,9 @@ const GradesPage = () => {
           {gradeData.map((grade, index) => {
             const Icon = grade.icon;
             return (
-              <div
+              <Link
                 key={grade.number}
-                onClick={() => navigate(`/grade/${grade.number}/subjects`)}
+                to={`/grade/${grade.number}/subjects`}
                 className={`group relative cursor-pointer opacity-0 animate-fade-in`}
                 style={{ animationDelay: `${0.3 + 0.15 * index}s`, animationFillMode: 'forwards' }}
               >
@@ -123,7 +124,7 @@ const GradesPage = () => {
                     <ArrowLeft className="ml-2 h-4 w-4 rotate-180 group-hover:translate-x-1 transition-transform duration-300" />
                   </div>
                 </div>
-              </div>
+              </Link>
             );
           })}
         </div>

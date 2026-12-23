@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, BookOpen, GraduationCap, NotebookPen, Sparkles } from "lucide-react";
 import TopBar from "@/components/TopBar";
@@ -39,9 +40,9 @@ const NotesPage = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {notesByGrade.map((grade, index) => (
-            <div
+            <Link
               key={grade.grade}
-              onClick={() => navigate(`/notes/${grade.grade}`)}
+              to={`/notes/${grade.grade}`}
               className="group relative cursor-pointer opacity-0 animate-fade-in"
               style={{ animationDelay: `${0.2 + index * 0.1}s`, animationFillMode: "forwards" }}
             >
@@ -72,7 +73,7 @@ const NotesPage = () => {
                   <ArrowLeft className="ml-2 h-4 w-4 rotate-180 group-hover:translate-x-1 transition-transform duration-300" />
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

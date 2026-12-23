@@ -1,5 +1,7 @@
 
 import type { ComponentType } from 'react';
+import { Link } from 'react-router-dom';
+import { usePageTitle } from '@/hooks/usePageTitle';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -76,6 +78,7 @@ const categoryOrder: SubjectCardData['category'][] = [
 const SubjectsPage = () => {
   const navigate = useNavigate();
   const { grade } = useParams();
+  usePageTitle(`Grade ${grade ?? ""} Subjects and Quizzes`, `Explore Ethiopian Grade ${grade ?? ""} subjects, chapter quizzes and practice questions.`);
 
   const subjectIcons = {
     'Mathematics': Calculator,
@@ -378,9 +381,9 @@ const SubjectsPage = () => {
                 {group.subjects.map((subject) => {
                   const IconComponent = subject.icon;
                   return (
-                    <div
+                    <Link
                       key={subject.name}
-                      onClick={() => handleSubjectSelect(subject)}
+                      to={`/grade/${grade}/subject/${encodeURIComponent(subject.name)}/chapters`}
                       className="group relative cursor-pointer"
                     >
                       <div className="absolute -inset-1 bg-gradient-to-r from-violet-500 to-fuchsia-500 rounded-2xl opacity-0 group-hover:opacity-15 blur-xl transition-opacity duration-500" />
@@ -423,7 +426,7 @@ const SubjectsPage = () => {
                           <ArrowLeft className="ml-2 h-4 w-4 rotate-180 group-hover:translate-x-1 transition-transform duration-300" />
                         </div>
                       </div>
-                    </div>
+                    </Link>
                   );
                 })}
               </div>

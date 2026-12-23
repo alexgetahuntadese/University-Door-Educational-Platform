@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, BookOpen, GraduationCap, Sparkles } from "lucide-react";
 import TopBar from "@/components/TopBar";
@@ -5,6 +6,7 @@ import StarField from "@/components/StarField";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { getNotesGrade } from "@/lib/notesData";
+import { usePageTitle } from "@/hooks/usePageTitle";
 
 const subjectCategoryMap: Record<string, 'Natural Sciences' | 'Social Sciences' | 'Languages' | 'Mathematics' | 'Applied Sciences'> = {
   Mathematics: 'Mathematics',
@@ -53,6 +55,7 @@ const NotesSubjectsPage = () => {
   const { grade } = useParams();
   const gradeNumber = Number(grade);
   const gradeData = getNotesGrade(gradeNumber);
+  usePageTitle(`Grade ${gradeNumber} Study Notes`, `Browse Ethiopian Grade ${gradeNumber} study notes by subject and revise chapter concepts for school exams.`);
 
   if (!gradeData) {
     return <Navigate to="/notes" replace />;
@@ -118,9 +121,9 @@ const NotesSubjectsPage = () => {
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {group.subjects.map((subject) => (
-                  <div
+                  <Link
                     key={subject.name}
-                    onClick={() => navigate(`/notes/${gradeNumber}/${encodeURIComponent(subject.name)}`)}
+                    to={`/notes/${gradeNumber}/${encodeURIComponent(subject.name)}`}
                     className="group relative cursor-pointer"
                   >
                     <div className={`absolute -inset-1 bg-gradient-to-r ${gradeData.accent} rounded-3xl opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-500`} />
@@ -151,7 +154,7 @@ const NotesSubjectsPage = () => {
                         <ArrowLeft className="ml-2 h-4 w-4 rotate-180 group-hover:translate-x-1 transition-transform duration-300" />
                       </div>
                     </div>
-                  </div>
+                  </Link>
                 ))}
               </div>
             </section>

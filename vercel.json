@@ -8,6 +8,10 @@
       "dest": "/seo-pages/$1.html"
     },
     {
+      "src": "/(notes/(9|10|11|12)(/(Mathematics|Physics|Chemistry|Biology|English|Geography|History|Economics))?|grade/(9|10|11|12)/subjects)/?",
+      "dest": "/seo-pages/$1.html"
+    },
+    {
       "src": "/.*",
       "dest": "/index.html"
     }

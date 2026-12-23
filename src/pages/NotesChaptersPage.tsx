@@ -11,6 +11,7 @@ import { getGrade12MathNotesByChapter } from "@/data/grade12MathematicsNotes";
 import { getGrade11MathNotesByChapter } from "@/data/grade11MathematicsNotes";
 import { getGrade12QuickNotesBySubject } from "@/data/grade12QuickNotes";
 import { isFreeChapter } from "@/lib/paymentAccess";
+import { usePageTitle } from "@/hooks/usePageTitle";
 
 type NoteSection = {
   title: string;
@@ -143,6 +144,7 @@ const NotesChaptersPage = () => {
   const navigate = useNavigate();
   const { hasPremiumAccess: premiumAccess } = useAuth();
   const { grade, subject } = useParams();
+  usePageTitle(`Grade ${grade ?? ""} ${subject ?? ""} Study Notes`, `Review Ethiopian Grade ${grade ?? ""} ${subject ?? ""} chapter notes and key concepts for exam preparation.`);
   const gradeNumber = Number(grade);
   const decodedSubject = decodeURIComponent(subject || "");
   const subjectData = getNotesSubject(gradeNumber, decodedSubject);

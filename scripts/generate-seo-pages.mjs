@@ -52,7 +52,7 @@ const relatedLinks = (url) => {
   ].join('');
 };
 const replaceRoot = (html, content) => html.replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root">${content}</div>`);
-const rootContent = (title, description, url) => `<main><h1>${escape(title)}</h1><p>${escape(description)}</p><nav aria-label="Study resources"><ul>${link('/', 'Simple Road Home')}${relatedLinks(url)}</ul></nav></main>`;
+const rootContent = (title, description, url) => `<main class="seo-preview"><div class="seo-preview__content"><a class="seo-preview__brand" href="/"><img src="/logo.svg" alt="" />Simple Road</a><h1>${escape(title)}</h1><p>${escape(description)}</p><nav aria-label="Study resources"><ul>${relatedLinks(url)}</ul></nav></div></main>`;
 for (const [url, { title, description }] of pages) {
   const canonical = `${origin}${url}`;
   const fullTitle = `${title} | Simple Road`;

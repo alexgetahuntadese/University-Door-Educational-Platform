@@ -10,6 +10,47 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="google-site-verification" content="hVXy2T4DjdOtKuB8sMAi4yBbwOLcXouBl_fB2SXi_c4" />
     <meta name="theme-color" content="#140b2d" />
+    <style>
+      html, body { margin: 0; background: #10081f; }
+      .seo-preview {
+        box-sizing: border-box;
+        min-height: 100vh;
+        padding: clamp(1.25rem, 5vw, 4rem);
+        background: linear-gradient(145deg, #1e0b3d, #321064 55%, #10081f);
+        color: #fff;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      }
+      .seo-preview * { box-sizing: border-box; }
+      .seo-preview__content { max-width: 64rem; margin: 0 auto; }
+      .seo-preview__brand {
+        display: inline-flex; align-items: center; gap: .75rem;
+        color: #fcd34d; font-weight: 800; letter-spacing: .08em;
+        text-decoration: none; text-transform: uppercase;
+      }
+      .seo-preview__brand img { width: 2.75rem; height: 2.75rem; }
+      .seo-preview h1 {
+        margin: 2.5rem 0 .75rem; color: #fff;
+        font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.2;
+        overflow-wrap: anywhere;
+      }
+      .seo-preview p {
+        margin: 0 0 1.75rem; color: #e3d8f5;
+        font-size: 1rem; line-height: 1.65;
+      }
+      .seo-preview ul {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+        gap: .75rem; list-style: none; margin: 0; padding: 0;
+      }
+      .seo-preview li a {
+        display: block; height: 100%; padding: .85rem 1rem;
+        border: 1px solid #63488b; border-radius: .75rem;
+        background: #30204e; color: #f3eaff; text-decoration: none;
+        line-height: 1.45; overflow-wrap: anywhere;
+      }
+      .seo-preview a:focus-visible, .seo-preview li a:hover {
+        outline: 2px solid #c4b5fd; outline-offset: 2px;
+      }
+    </style>
     <link rel="canonical" href="https://www.ethiomatric.com.et/" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />

@@ -9,6 +9,7 @@ import { MatricExamQuestion } from '@/data/matricExams';
 import TopBar from '@/components/TopBar';
 import StarField from '@/components/StarField';
 import { shuffleIndexedQuestionOptions } from '@/lib/quizUtils';
+import { useQuestionScroll } from '@/hooks/useQuestionScroll';
 
 // Lazy load question data to reduce initial bundle size
 const getPredictedQuestions = async (stream: string, subject: string): Promise<MatricExamQuestion[]> => {
@@ -95,6 +96,7 @@ const PredictedMatricQuizPage = () => {
   const scoreableQuestions = useMemo(() => questions.filter((question) => question.correctAnswer >= 0).length, [questions]);
 
   const [currentIndex, setCurrentIndex] = useState(0);
+  const questionRef = useQuestionScroll(currentIndex);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [showExplanation, setShowExplanation] = useState(false);
   const [score, setScore] = useState(0);
@@ -182,7 +184,7 @@ const PredictedMatricQuizPage = () => {
       setFinished(true);
     } else {
       setCurrentIndex((i) => i + 1);
-      setSelectedAnswer(null);
+      setSelectedAnswer(answers[currentIndex + 1] ?? null);
       setShowExplanation(false);
       setShowCorrectAnswer(false);
     }
@@ -191,7 +193,7 @@ const PredictedMatricQuizPage = () => {
   const handlePrevious = () => {
     if (currentIndex > 0) {
       setCurrentIndex((i) => i - 1);
-      setSelectedAnswer(answers[currentIndex - 1]);
+      setSelectedAnswer(answers[currentIndex - 1] ?? null);
       setShowExplanation(false);
       setShowCorrectAnswer(false);
     }
@@ -336,7 +338,7 @@ const PredictedMatricQuizPage = () => {
           <Progress value={progress} className={`h-2 bg-white/10 [&>div]:bg-gradient-to-r ${theme.gradient}`} />
         </div>
 
-        <Card className={`bg-white/[0.04] backdrop-blur-xl border-white/[0.08] mb-6 ${theme.glowColor}`}>
+        <Card ref={questionRef} className={`scroll-mt-20 bg-white/[0.04] backdrop-blur-xl border-white/[0.08] mb-6 ${theme.glowColor}`}>
           <CardContent className="p-6">
             <div className="mb-6">
               <div className="flex items-start gap-3 mb-4">

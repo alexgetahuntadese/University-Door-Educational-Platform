@@ -9,6 +9,7 @@ import { getMatricQuestions, getMatricSubjectsForYear, MatricExamQuestion } from
 import TopBar from '@/components/TopBar';
 import StarField from '@/components/StarField';
 import { shuffleIndexedQuestionOptions } from '@/lib/quizUtils';
+import { useQuestionScroll } from '@/hooks/useQuestionScroll';
 
 const MatricQuizPage = () => {
   const { year, stream, subject } = useParams<{ year: string; stream: string; subject: string }>();
@@ -24,11 +25,14 @@ const MatricQuizPage = () => {
   const scoreableQuestions = questions.filter((question) => question.correctAnswer >= 0).length;
 
   const [currentIndex, setCurrentIndex] = useState(0);
+  const questionRef = useQuestionScroll(currentIndex);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [showExplanation, setShowExplanation] = useState(false);
-  const [score, setScore] = useState(0);
   const [finished, setFinished] = useState(false);
   const [answers, setAnswers] = useState<(number | null)[]>(new Array(questions.length).fill(null));
+  const [revealedAnswers, setRevealedAnswers] = useState<Set<number>>(new Set());
+  const score = questions.reduce((total, question, index) =>
+    total + (question.correctAnswer >= 0 && answers[index] === question.correctAnswer && !revealedAnswers.has(index) ? 1 : 0), 0);
   const answeredCount = answers.filter(a => a !== null).length;
   const [showCorrectAnswer, setShowCorrectAnswer] = useState(false);
 
@@ -92,9 +96,6 @@ const MatricQuizPage = () => {
     newAnswers[currentIndex] = index;
     setAnswers(newAnswers);
     
-    if (currentQuestion.correctAnswer >= 0 && index === currentQuestion.correctAnswer) {
-      setScore((s) => s + 1);
-    }
   };
 
   const handleNext = () => {
@@ -117,10 +118,17 @@ const MatricQuizPage = () => {
       const newAnswers = [...answers];
       newAnswers[currentIndex] = currentQuestion.correctAnswer;
       setAnswers(newAnswers);
+      setRevealedAnswers(prev => new Set(prev).add(currentIndex));
     }
   };
 
   const handleResetQuestion = () => {
+    setAnswers(prev => prev.map((answer, index) => index === currentIndex ? null : answer));
+    setRevealedAnswers(prev => {
+      const next = new Set(prev);
+      next.delete(currentIndex);
+      return next;
+    });
     setSelectedAnswer(null);
     setShowExplanation(false);
     setShowCorrectAnswer(false);
@@ -169,7 +177,7 @@ const MatricQuizPage = () => {
                     setCurrentIndex(0);
                     setSelectedAnswer(null);
                     setShowExplanation(false);
-                    setScore(0);
+                    setRevealedAnswers(new Set());
                     setFinished(false);
                     setAnswers(new Array(questions.length).fill(null));
                     setShowCorrectAnswer(false);
@@ -234,7 +242,7 @@ const MatricQuizPage = () => {
             // @ts-ignore
             indicatorClassName="bg-gradient-to-r from-violet-500 to-fuchsia-500"
           />
-          <div className="flex justify-between mt-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 mt-3">
             <Button
               onClick={handlePrevious}
               disabled={currentIndex === 0}
@@ -243,7 +251,7 @@ const MatricQuizPage = () => {
               <ArrowLeft className="h-4 w-4 mr-1" />
               Previous
             </Button>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap justify-center gap-2" aria-label="Question navigation">
               {Array.from({ length: Math.min(questions.length, 10) }, (_, i) => {
                 const questionIndex = Math.floor(currentIndex / 10) * 10 + i;
                 if (questionIndex >= questions.length) return null;
@@ -253,6 +261,8 @@ const MatricQuizPage = () => {
                 return (
                   <button
                     key={questionIndex}
+                    aria-label={`Go to question ${questionIndex + 1}`}
+                    aria-current={isCurrent ? 'step' : undefined}
                     onClick={() => {
                       setCurrentIndex(questionIndex);
                       setSelectedAnswer(answers[questionIndex] ?? null);
@@ -309,7 +319,7 @@ const MatricQuizPage = () => {
           </Card>
         )}
 
-        <Card className="bg-white/[0.04] backdrop-blur-xl border-white/[0.08] mb-6">
+        <Card ref={questionRef} className="scroll-mt-20 bg-white/[0.04] backdrop-blur-xl border-white/[0.08] mb-6">
           <CardContent className="p-6">
             <div className="flex items-start gap-4 mb-6">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center shadow-lg flex-shrink-0">
@@ -439,8 +449,7 @@ const MatricQuizPage = () => {
           </Card>
         )}
 
-        {selectedAnswer !== null && (
-          <div className="flex justify-between items-center">
+          <div className="flex flex-wrap justify-between items-center gap-3">
             <Button 
               onClick={handlePrevious}
               disabled={currentIndex === 0}
@@ -454,6 +463,7 @@ const MatricQuizPage = () => {
             </div>
             <Button 
               onClick={handleNext} 
+              disabled={selectedAnswer === null}
               className="bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white shadow-lg hover:shadow-violet-500/30 transition-all duration-300 gap-2"
             >
               {currentIndex + 1 >= questions.length ? (
@@ -469,7 +479,6 @@ const MatricQuizPage = () => {
               )}
             </Button>
           </div>
-        )}
       </div>
     </div>
   );

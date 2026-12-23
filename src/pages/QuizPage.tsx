@@ -50,6 +50,7 @@ import TopBar from "@/components/TopBar";
 import { useAuth } from "@/hooks/useAuth";
 import { isFreeChapter } from '@/lib/paymentAccess';
 import { shuffleQuestionOptions } from '@/lib/quizUtils';
+import { useQuestionScroll } from '@/hooks/useQuestionScroll';
 
 interface Question {
   id: string;
@@ -461,6 +462,7 @@ const QuizPage = () => {
   
   const [questions, setQuestions] = useState<Question[]>([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState<number>(0);
+  const questionRef = useQuestionScroll(currentQuestionIndex);
   const [selectedAnswers, setSelectedAnswers] = useState<{ [key: number]: string }>({});
   const [showResults, setShowResults] = useState<boolean>(false);
   const [startTime, setStartTime] = useState<number>(0);
@@ -528,7 +530,7 @@ const QuizPage = () => {
 
   const handleAnswerSelect = (answer: string) => {
     console.log('Answer selected:', answer, 'for question index:', currentQuestionIndex);
-    setSelectedAnswers({ ...selectedAnswers, [currentQuestionIndex]: answer });
+    setSelectedAnswers(prev => ({ ...prev, [currentQuestionIndex]: answer }));
   };
 
   const handleShowAnswer = () => {
@@ -539,9 +541,10 @@ const QuizPage = () => {
 
   const handleNextQuestion = () => {
     console.log('Next question clicked, current index:', currentQuestionIndex, 'total:', questions.length);
-    setShowAnswerForQuestion(null); // Hide explanation when moving to next question
     
     if (currentQuestionIndex < questions.length - 1) {
+      const nextIndex = currentQuestionIndex + 1;
+      setShowAnswerForQuestion(revealedAnswers.has(nextIndex) ? nextIndex : null);
       setCurrentQuestionIndex(currentQuestionIndex + 1);
     } else {
       setShowResults(true);
@@ -837,6 +840,7 @@ const QuizPage = () => {
                 <button
                   key={questionIndex}
                   onClick={() => {
+                    setShowAnswerForQuestion(revealedAnswers.has(questionIndex) ? questionIndex : null);
                     setCurrentQuestionIndex(questionIndex);
                   }}
                   className={`w-8 h-8 rounded-full text-xs font-medium transition-all duration-200 ${
@@ -853,6 +857,7 @@ const QuizPage = () => {
             })}
           </div>
           
+          <div ref={questionRef} className="scroll-mt-20">
           <QuestionCard
             question={currentQuestion}
             selectedAnswer={selectedAnswers[currentQuestionIndex]}
@@ -862,13 +867,18 @@ const QuizPage = () => {
             showAnswer={showAnswerForQuestion === currentQuestionIndex}
             userAnswer={selectedAnswers[currentQuestionIndex]}
           />
+          </div>
           
           <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
             <div className="flex items-center gap-3">
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => setCurrentQuestionIndex(Math.max(0, currentQuestionIndex - 1))}
+                onClick={() => {
+                  const previousIndex = Math.max(0, currentQuestionIndex - 1);
+                  setShowAnswerForQuestion(revealedAnswers.has(previousIndex) ? previousIndex : null);
+                  setCurrentQuestionIndex(previousIndex);
+                }}
                 disabled={currentQuestionIndex === 0}
                 className="border-white/20 text-white hover:bg-white/10 disabled:opacity-50 disabled:cursor-not-allowed"
               >

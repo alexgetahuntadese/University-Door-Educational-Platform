@@ -28,12 +28,12 @@ const TopBar = () => {
   };
 
   const navItems = useMemo(() => [
+    { path: '/exam-room', icon: DoorOpen, label: 'Exam Room' },
     { path: '/', icon: Home, label: 'Home' },
     { path: '/grades', icon: GraduationCap, label: 'Grades' },
     { path: '/matric', icon: FileText, label: 'Matric' },
     { path: '/predicted-matric', icon: Target, label: 'Predicted' },
     { path: '/notes', icon: BookOpen, label: 'Notes' },
-    { path: "/exam-room", icon: DoorOpen, label: 'Exam Room' },
     { path: '/books', icon: Download, label: 'Books' },
     { path: '/career-simulator', icon: Briefcase, label: 'Career' },
     { path: '/contact', icon: Phone, label: 'Contact' },
@@ -153,16 +153,28 @@ const TopBar = () => {
               size="sm"
               onClick={() => navigate(item.path)}
               className={`shrink-0 px-2.5 ${
-                isActive(item.path)
-                  ? 'bg-white/20 text-white'
-                  : 'text-white/85 hover:bg-white/12 hover:text-white'
+                item.path === '/exam-room'
+                  ? 'bg-amber-400 font-semibold text-slate-950 hover:bg-amber-300'
+                  : isActive(item.path)
+                    ? 'bg-white/20 text-white'
+                    : 'text-white/85 hover:bg-white/12 hover:text-white'
               }`}
             >
               <item.icon className="h-4 w-4 min-[1120px]:mr-1.5" />
-              <span className="hidden min-[1120px]:inline">{item.label}</span>
+              <span className={item.path === '/exam-room' ? 'inline' : 'hidden min-[1120px]:inline'}>{item.label}</span>
             </Button>
           ))}
         </nav>
+
+        {/* Keep the main feature visible on small screens. */}
+        <Button
+          size="sm"
+          onClick={() => navigate('/exam-room')}
+          className="shrink-0 bg-amber-400 font-semibold text-slate-950 hover:bg-amber-300 min-[900px]:hidden"
+        >
+          <DoorOpen className="mr-1.5 h-4 w-4" />
+          Exam Room
+        </Button>
 
         {/* Right side - Account */}
         <div className="flex shrink-0 items-center gap-1">

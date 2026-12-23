@@ -254,16 +254,18 @@ const Index = () => {
           </section>
 
           {/* Bento navigation */}
-          <section className="border-t border-violet-500/15 bg-violet-950/25 px-4 py-16 md:py-20" aria-labelledby="nav-heading">
-            <div className="mx-auto max-w-6xl">
+          <section className="border-t border-violet-500/15 bg-violet-950/25 px-4 py-16 md:py-20" aria-label="Study resources">
+            <details className="mx-auto max-w-6xl">
+              <summary className="cursor-pointer text-lg font-semibold text-white">Browse study resources</summary>
+              <div className="mt-6">
               <motion.div
                 {...fadeUp}
                 transition={{ duration: 0.45 }}
                 className="mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between"
               >
                 <div>
-                  <h2 id="nav-heading" className="text-2xl font-semibold tracking-tight text-white md:text-3xl">
-                    More study resources
+                  <h2 className="text-2xl font-semibold tracking-tight text-white md:text-3xl">
+                    <span id="nav-heading">More study resources</span>
                   </h2>
                   <p className="mt-2 max-w-lg text-sm text-white/45 md:text-base">
                     Explore lessons, study notes, matric past papers and more.
@@ -287,11 +289,6 @@ const Index = () => {
                           : "shadow-lg shadow-black/30 hover:shadow-xl"
                       } ${item.surface}`}
                     >
-                      {isPredicted && (
-                        <span className="relative z-10 mb-2 inline-flex self-start rounded-full border border-violet-300/40 bg-violet-950/90 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-fuchsia-200">
-                          Featured
-                        </span>
-                      )}
                       <div
                         className={`pointer-events-none absolute -right-6 top-0 h-32 w-32 rounded-full blur-2xl transition-opacity group-hover:opacity-100 ${
                           isPredicted ? "bg-fuchsia-500/30 opacity-80" : "bg-white/5"
@@ -368,7 +365,8 @@ const Index = () => {
                 <Link to="/past-papers-ethiopia" className="underline underline-offset-4">Ethiopian Past Papers Guide</Link>
                 <Link to="/books" className="underline underline-offset-4">Textbooks by Grade</Link>
               </nav>
-            </div>
+              </div>
+            </details>
           </section>
 
           {/* Contact ribbon */}

@@ -26,10 +26,10 @@ const ExamRoomPage = () => {
             </div>
             <CardTitle className="mb-2 text-3xl font-bold text-white">Timed Online Exam Room</CardTitle>
             <CardDescription className="text-lg text-blue-100">
-              Take practice exams together with classmates in real time.
+              Start together, then answer questions at your own pace.
             </CardDescription>
             <div className="mt-4 flex flex-wrap justify-center gap-4 text-sm text-white/80">
-              <span className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-yellow-400" /> Synchronized questions</span>
+              <span className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-yellow-400" /> Self-paced questions</span>
               <span className="flex items-center gap-2"><Zap className="h-4 w-4 text-orange-400" /> Live leaderboard</span>
             </div>
           </CardHeader>

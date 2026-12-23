@@ -54,11 +54,12 @@ export default {
           chapter_id: String(input.chapterId ?? "all").slice(0, 80),
           difficulty: String(input.difficulty ?? "all").toLowerCase(),
           current_question_index: 0,
+          self_paced: input.selfPaced === true,
           created_at: createdAt,
         };
         const participant = {
           id: crypto.randomUUID(), session_id: sessionId,
-          player_name: input.hostName.trim(), score: 0, is_host: true, joined_at: createdAt,
+          player_name: input.hostName.trim(), score: 0, is_host: true, joined_at: createdAt, question_index: 0,
         };
         const room = env.ROOMS.get(env.ROOMS.idFromName(code));
         const result = await room.fetch("https://room.internal/create", {
@@ -131,7 +132,7 @@ export class RoomDurableObject {
       if (room.participants.length >= 200) return json({ error: "This room is full." }, 409);
       const participant = {
         id: crypto.randomUUID(), session_id: room.session.id,
-        player_name: input.playerName.trim(), score: 0, is_host: false,
+        player_name: input.playerName.trim(), score: 0, is_host: false, question_index: 0,
         joined_at: new Date().toISOString(),
       };
       room.participants.push(participant);
@@ -159,17 +160,20 @@ export class RoomDurableObject {
     if (path === "/answers" && request.method === "POST") {
       const participant = room.participants.find((item) => item.id === input?.participantId);
       if (!participant) return json({ error: "Participant not found." }, 404);
-      if (room.session.status !== "in_progress" || Number(input.questionIndex) !== room.session.current_question_index) {
+      const questionIndex = room.session.self_paced ? Number(input.questionIndex) : room.session.current_question_index;
+      if (room.session.status !== "in_progress" || !Number.isInteger(questionIndex) ||
+          questionIndex < 0 || Number(input.questionIndex) !== questionIndex ||
+          (room.session.self_paced && questionIndex !== (participant.question_index ?? 0))) {
         return json({ error: "That question is no longer active." }, 409);
       }
       const duplicate = room.answers.some((answer) =>
-        answer.participant_id === participant.id && answer.question_index === room.session.current_question_index,
+        answer.participant_id === participant.id && answer.question_index === questionIndex,
       );
       if (duplicate) return json({ accepted: true, duplicate: true });
       const questionText = typeof input?.questionText === "string" ? input.questionText.slice(0, 2000) : "";
       let correct;
       if (Array.isArray(room.answerKeys)) {
-        const answerKey = room.answerKeys[room.session.current_question_index];
+        const answerKey = room.answerKeys[questionIndex];
         if (!answerKey || answerKey.question !== questionText) {
           return json({ error: "This question does not belong to the room. Refresh the exam and try again." }, 400);
         }
@@ -180,11 +184,17 @@ export class RoomDurableObject {
       }
       room.answers.push({
         id: crypto.randomUUID(), session_id: room.session.id, participant_id: participant.id,
-        question_index: room.session.current_question_index,
+        question_index: questionIndex,
         selected_answer: String(input.selectedAnswer ?? "").slice(0, 500),
         is_correct: correct, answered_at: new Date().toISOString(),
       });
       if (correct) participant.score += 10;
+      if (room.session.self_paced) {
+        participant.question_index = questionIndex + 1;
+        if (room.participants.every((item) => (item.question_index ?? 0) >= room.answerKeys.length)) {
+          room.session.status = "completed";
+        }
+      }
       await this.state.storage.put("room", room);
       return json({ accepted: true, correct });
     }

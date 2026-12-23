@@ -12,6 +12,7 @@ export interface Session {
   chapter_id: string;
   difficulty: string;
   current_question_index: number;
+  self_paced?: boolean;
   created_at: string;
 }
 
@@ -21,6 +22,7 @@ export interface Participant {
   player_name: string;
   score: number;
   is_host: boolean;
+  question_index?: number;
   joined_at: string;
 }
 
@@ -98,7 +100,7 @@ export const createSession = async (
       try {
         return await roomRequest<{ session: Session; participant: Participant }>("", {
           method: "POST",
-          body: JSON.stringify({ hostName, grade, subject, chapterId, difficulty, sessionCode, answerKeys }),
+          body: JSON.stringify({ hostName, grade, subject, chapterId, difficulty, sessionCode, answerKeys, selfPaced: true }),
         });
       } catch (error) {
         if ((error as Error & { status?: number }).status !== 409) throw error;
@@ -119,11 +121,12 @@ export const createSession = async (
     chapter_id: chapterId,
     difficulty,
     current_question_index: 0,
+    self_paced: true,
     created_at: createdAt,
   };
   const participant: Participant = {
     id: crypto.randomUUID(), session_id: sessionId, player_name: hostName,
-    score: 0, is_host: true, joined_at: createdAt,
+    score: 0, is_host: true, joined_at: createdAt, question_index: 0,
   };
   saveLocalSessions([...getLocalSessions(), session]);
   saveLocalParticipants([...getLocalParticipants(), participant]);
@@ -144,7 +147,7 @@ export const joinSession = async (sessionCode: string, playerName: string) => {
   if (!session) throw new Error("This room is not available on this device. Refresh the app, then ask the host to create and share a new exam room.");
   const participant: Participant = {
     id: crypto.randomUUID(), session_id: session.id, player_name: playerName.trim(),
-    score: 0, is_host: false, joined_at: new Date().toISOString(),
+    score: 0, is_host: false, joined_at: new Date().toISOString(), question_index: 0,
   };
   saveLocalParticipants([...getLocalParticipants(), participant]);
   return { session, participant };
@@ -230,9 +233,20 @@ export const submitAnswer = async (
     answered_at: new Date().toISOString(),
   });
   saveLocalAnswers(answers);
-  if (isCorrect) {
-    const participants = getLocalParticipants();
-    const participant = participants.find((item) => item.id === participantId);
-    if (participant) { participant.score += 10; saveLocalParticipants(participants); }
+  const participants = getLocalParticipants();
+  const participant = participants.find((item) => item.id === participantId);
+  if (participant) {
+    if (isCorrect) participant.score += 10;
+    if (session.self_paced) participant.question_index = questionIndex + 1;
+    saveLocalParticipants(participants);
+  }
+  if (session.self_paced) {
+    const count = getQuestionsForQuiz(Number(session.grade), session.subject, session.chapter_id, session.difficulty, session.session_code).slice(0, 10).length;
+    const players = participants.filter((item) => item.session_id === session.id);
+    if (count > 0 && players.every((item) => (item.question_index ?? 0) >= count)) {
+      const sessions = getLocalSessions();
+      const current = sessions.find((item) => item.id === session.id);
+      if (current) { current.status = "completed"; saveLocalSessions(sessions); }
+    }
   }
 };

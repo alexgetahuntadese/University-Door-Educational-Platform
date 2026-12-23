@@ -13,13 +13,14 @@ interface LiveQuizSessionProps {
   question: Question;
   onAnswer: (selectedAnswer: string, isCorrect: boolean) => void;
   hasAnswered: boolean;
+  pending?: boolean;
 }
 
-const LiveQuizSession = ({ question, onAnswer, hasAnswered }: LiveQuizSessionProps) => {
+const LiveQuizSession = ({ question, onAnswer, hasAnswered, pending = false }: LiveQuizSessionProps) => {
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
 
   const handleSelect = (option: string) => {
-    if (hasAnswered) return;
+    if (hasAnswered || pending) return;
     setSelectedAnswer(option);
     const isCorrect = option === question.correctAnswer;
     onAnswer(option, isCorrect);
@@ -53,7 +54,7 @@ const LiveQuizSession = ({ question, onAnswer, hasAnswered }: LiveQuizSessionPro
           <Button
             key={index}
             onClick={() => handleSelect(option)}
-            disabled={hasAnswered}
+            disabled={hasAnswered || pending}
             variant="outline"
             className={`w-full justify-start text-left p-4 h-auto ${getOptionStyle(option)}`}
           >

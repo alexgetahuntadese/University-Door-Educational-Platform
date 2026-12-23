@@ -14,6 +14,7 @@ import {
 } from "@/lib/sessionUtils";
 import { getQuestionsForQuiz } from "@/lib/quizUtils";
 import LiveQuizSession from "@/components/session/LiveQuizSession";
+import SelfPacedQuiz from "@/components/session/SelfPacedQuiz";
 import SessionLeaderboard from "@/components/session/SessionLeaderboard";
 import { useLanguage } from "@/i18n/LanguageContext";
 
@@ -29,6 +30,7 @@ interface Session {
   chapter_id: string;
   difficulty: string;
   current_question_index: number;
+  self_paced?: boolean;
 }
 
 interface Participant {
@@ -36,6 +38,9 @@ interface Participant {
   player_name: string;
   score: number;
   is_host: boolean;
+  question_index?: number;
+  session_id: string;
+  joined_at: string;
 }
 
 interface NormalizedQuestion {
@@ -297,6 +302,20 @@ const SessionPage = () => {
           </CardContent>
         </Card>
       </div>
+    );
+  }
+
+  if (session.status === 'in_progress' && session.self_paced && questions.length > 0) {
+    const participant = participants.find((item) => item.id === participantId);
+    if (participant) return (
+      <SelfPacedQuiz
+        key={session.id + participant.id}
+        sessionCode={session.session_code}
+        participant={participant}
+        participants={participants}
+        questions={questions}
+        onRefresh={refreshData}
+      />
     );
   }
 

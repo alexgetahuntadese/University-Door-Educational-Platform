@@ -880,7 +880,7 @@ const QuizPage = () => {
                   setCurrentQuestionIndex(previousIndex);
                 }}
                 disabled={currentQuestionIndex === 0}
-                className="border-white/20 text-white hover:bg-white/10 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="border-violet-300/40 bg-violet-950 text-white hover:bg-violet-800 hover:text-white focus-visible:ring-violet-300 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 <ArrowLeft className="mr-1 h-4 w-4" />
                 Previous
@@ -895,7 +895,7 @@ const QuizPage = () => {
                   onClick={handleShowAnswer}
                   variant="outline"
                   size="sm"
-                  className="border-amber-500/50 text-amber-400 hover:bg-amber-500/10 hover:border-amber-400 transition-all duration-200"
+                  className="border-amber-400/50 bg-violet-950 text-amber-200 hover:bg-violet-800 hover:text-amber-100 hover:border-amber-400 transition-all duration-200"
                 >
                   <Eye className="mr-1 h-4 w-4" />
                   Show Answer
@@ -913,7 +913,7 @@ const QuizPage = () => {
                   }}
                   variant="outline"
                   size="sm"
-                  className="border-blue-500/50 text-blue-400 hover:bg-blue-500/10 hover:border-blue-400 transition-all duration-200"
+                  className="border-blue-400/50 bg-violet-950 text-blue-200 hover:bg-violet-800 hover:text-blue-100 hover:border-blue-400 transition-all duration-200"
                 >
                   <RotateCcw className="mr-1 h-4 w-4" />
                   Reset Answer

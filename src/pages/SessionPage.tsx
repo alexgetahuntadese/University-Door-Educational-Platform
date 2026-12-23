@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback, useMemo, useRef } from "react";
+import TopBar from "@/components/TopBar";
 import StarField from '@/components/StarField';
 import { useParams, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -49,7 +50,7 @@ interface NormalizedQuestion {
   correctAnswer: string;
 }
 
-const SessionPage = () => {
+const SessionPageContent = () => {
   const { sessionCode } = useParams();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -483,5 +484,12 @@ const SessionPage = () => {
     </div>
   );
 };
+
+const SessionPage = () => (
+  <div className="session-with-nav">
+    <TopBar />
+    <SessionPageContent />
+  </div>
+);
 
 export default SessionPage;

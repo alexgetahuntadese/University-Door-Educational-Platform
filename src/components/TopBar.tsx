@@ -24,6 +24,7 @@ const TopBar = () => {
 
   const isActive = (path: string) => {
     if (path === '/') return location.pathname === path;
+    if (path === '/exam-room' && location.pathname.startsWith('/session/')) return true;
     return location.pathname === path || location.pathname.startsWith(`${path}/`);
   };
 

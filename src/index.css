@@ -321,3 +321,7 @@
   .site-topbar button, .exam-option-card { transition: none; }
   .site-topbar button:active, .exam-option-card:hover { transform: none; }
 }
+
+/* Reserve space for the fixed navigation in every room state. */
+.session-with-nav { padding-top: 4rem; background: #10081f; }
+.session-with-nav > div:last-child { min-height: calc(100vh - 4rem); }

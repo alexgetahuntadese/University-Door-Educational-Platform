@@ -222,11 +222,27 @@ export const nextQuestion = async (sessionCode: string, participantId: string, c
   if (session) { session.current_question_index = currentIndex + 1; saveLocalSessions(sessions); }
 };
 
-export const endSession = async (sessionCode: string, participantId: string) => {
-  if (isCloudflareRoomsConfigured) return updateSession(sessionCode, "end", participantId);
+export const endSession = async (sessionCode: string, participantId: string, questionCount: number) => {
+  if (isCloudflareRoomsConfigured) return updateSession(sessionCode, "end", participantId, { questionCount });
   const sessions = getLocalSessions();
   const session = sessions.find((item) => item.session_code === sessionCode.toUpperCase());
-  if (session) { session.status = "completed"; saveLocalSessions(sessions); }
+  if (!session || session.status !== "in_progress") return;
+  const participants = getLocalParticipants();
+  const players = participants.filter((item) => item.session_id === session.id);
+  const host = players.find((item) => item.id === participantId && item.is_host);
+  if (!host) return;
+  if (!session.self_paced) {
+    const answers = getLocalAnswers();
+    for (const player of players) {
+      const answered = answers.some((answer) => answer.participant_id === player.id && answer.question_index === session.current_question_index);
+      player.question_index = Math.min(questionCount, session.current_question_index + (answered ? 1 : 0));
+    }
+    session.self_paced = true;
+  }
+  host.question_index = questionCount;
+  saveLocalParticipants(participants);
+  if (players.every((item) => (item.question_index ?? 0) >= questionCount)) session.status = "completed";
+  saveLocalSessions(sessions);
 };
 
 export const submitAnswer = async (

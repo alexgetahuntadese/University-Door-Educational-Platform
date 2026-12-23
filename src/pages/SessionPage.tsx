@@ -177,7 +177,7 @@ const SessionPageContent = () => {
     setIsActionPending(true);
     setRoomError(null);
     try {
-      await endSession(session.session_code, participantId);
+      await endSession(session.session_code, participantId, questions.length);
       await refreshData();
     } catch (error) {
       const message = error instanceof Error ? error.message : "Could not end this exam.";
@@ -296,7 +296,7 @@ const SessionPageContent = () => {
           <CardContent className="p-7">
             <h1 className="text-xl font-semibold text-white">Questions unavailable</h1>
             <p className="mt-3 text-sm leading-relaxed text-white/60">No questions match this room’s grade, subject, and difficulty. The host needs to end this room and create another exam with an available question set.</p>
-            {isHost && <Button onClick={handleEndSession} disabled={isActionPending} className="mt-6 w-full bg-green-500 text-white">End exam</Button>}
+            <Button onClick={() => navigate("/exam-room")} className="mt-6 w-full">Return to exam rooms</Button>
           </CardContent>
         </Card>
       </div>
@@ -329,7 +329,7 @@ const SessionPageContent = () => {
             <CardContent className="p-7">
               <h1 className="text-xl font-semibold text-white">Question unavailable</h1>
               <p className="mt-3 text-sm leading-relaxed text-white/60">The room moved beyond the available questions. Ask the host to end the exam and create a new room.</p>
-              {isHost && <Button onClick={handleEndSession} disabled={isActionPending} className="mt-6 w-full bg-green-500 text-white">End exam</Button>}
+              <Button onClick={() => navigate("/exam-room")} className="mt-6 w-full">Return to exam rooms</Button>
             </CardContent>
           </Card>
         </div>
@@ -370,7 +370,7 @@ const SessionPageContent = () => {
                     </Button>
                   ) : (
                     <Button onClick={handleEndSession} disabled={isActionPending} className="flex-1 bg-green-500 hover:bg-green-600">
-                      {t('session.endQuiz')}
+                      Finish my exam
                     </Button>
                   )}
                 </div>

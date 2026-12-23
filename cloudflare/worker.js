@@ -160,7 +160,23 @@ export class RoomDurableObject {
         if (Number(input.currentIndex) !== room.session.current_question_index) return json({ error: "The question has already changed." }, 409);
         room.session.current_question_index += 1;
       } else {
-        room.session.status = "completed";
+        if (room.session.status !== "in_progress") return json({ error: "This exam is not in progress." }, 409);
+        const count = Array.isArray(room.answerKeys) ? room.answerKeys.length : Number(input?.questionCount);
+        if (!Number.isInteger(count) || count < 1 || count > 10) return json({ error: "Question count is unavailable." }, 400);
+        if (!room.session.self_paced) {
+          const current = room.session.current_question_index ?? 0;
+          for (const player of room.participants) {
+            const answered = room.answers.some((answer) => answer.participant_id === player.id && answer.question_index === current);
+            player.question_index = Math.min(count, current + (answered ? 1 : 0));
+          }
+          room.session.self_paced = true;
+        }
+        room.session.question_count = count;
+        const host = room.participants.find((player) => player.id === input.participantId);
+        host.question_index = count;
+        if (room.participants.every((player) => (player.question_index ?? 0) >= count)) {
+          room.session.status = "completed";
+        }
       }
       await this.state.storage.put("room", room);
       return json({ session: room.session });
@@ -200,7 +216,8 @@ export class RoomDurableObject {
       if (correct) participant.score += 10;
       if (room.session.self_paced) {
         participant.question_index = questionIndex + 1;
-        if (room.participants.every((item) => (item.question_index ?? 0) >= room.answerKeys.length)) {
+        const count = Array.isArray(room.answerKeys) ? room.answerKeys.length : Number(room.session.question_count ?? 0);
+        if (count > 0 && room.participants.every((item) => (item.question_index ?? 0) >= count)) {
           room.session.status = "completed";
         }
       }

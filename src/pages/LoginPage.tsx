@@ -80,7 +80,7 @@ const LoginPage = () => {
               <Input
                 id="phone"
                 type="text"
-                placeholder="0912345678 or abdella@mewada.com"
+                placeholder="0912345678 or student@example.com"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 className="bg-white/10 border-white/20 text-white placeholder:text-white/50"

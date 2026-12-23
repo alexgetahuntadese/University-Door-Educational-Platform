@@ -1,6 +1,6 @@
 import { useState, useMemo, memo } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { User, Home, GraduationCap, BookOpen, Briefcase, FileText, Menu, X, CreditCard, Download, LogOut, ChevronDown, Phone, Target, Users, Image } from 'lucide-react';
+import { User, Home, GraduationCap, BookOpen, Briefcase, FileText, Menu, X, CreditCard, Download, LogOut, ChevronDown, Phone, Target, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -25,8 +25,6 @@ const TopBar = () => {
     if (path === '/') return location.pathname === path;
     return location.pathname === path || location.pathname.startsWith(`${path}/`);
   };
-
-  const schoolName = 'Mewada School';
 
   const navItems = useMemo(() => [
     { path: '/', icon: Home, label: 'Home' },
@@ -212,14 +210,10 @@ const TopBar = () => {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <div className="flex items-center gap-2">
-              <Image
-                src="/mewada-school-logo.jpeg"
-                alt="Mewada School Logo"
-                className="h-8 w-8 rounded-full object-cover"
-              />
+            <div className="flex items-center gap-2 rounded-full border border-violet-300/25 bg-violet-900 px-3 py-1.5">
+              <GraduationCap className="h-5 w-5 text-violet-200" aria-hidden="true" />
               <span className="text-white/90 font-medium truncate">
-                {schoolName}
+                Student Portal
               </span>
             </div>
           )}

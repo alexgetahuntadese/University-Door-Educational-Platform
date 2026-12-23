@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, DoorOpen, Plus, Sparkles, Users, Zap } from "lucide-react";
-import StarField from "@/components/StarField";
 import ExamRoomPreview from "@/components/ExamRoomPreview";
 import TopBar from "@/components/TopBar";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,7 +11,6 @@ const ExamRoomPage = () => {
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-purple-950 via-violet-900 to-purple-950 p-4 pt-20">
-      <StarField starCount={50} shootingCount={3} />
       <TopBar />
       <main className="relative z-10 mx-auto max-w-5xl">
         <Link to="/" className="mb-6 inline-flex items-center gap-2 rounded-lg px-3 py-2 text-white hover:bg-white/10">

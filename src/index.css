@@ -480,3 +480,10 @@
 }
 .landing-seascape__star--bright::before { width: 17px; height: 1px; }
 .landing-seascape__star--bright::after { width: 13px; height: 1px; transform: translate(-50%, -50%) rotate(90deg); }
+
+/* Keep the shared sky visible while leaving study content easy to read. */
+.landing-seascape--subtle .landing-seascape__star { opacity: .55; }
+.landing-seascape--subtle .landing-seascape__flight { opacity: .45; }
+.landing-seascape--subtle .landing-seascape__waves { opacity: .12; }
+.landing-seascape--subtle .landing-seascape__aurora,
+.landing-seascape--subtle .landing-seascape__cloud { opacity: .55; }

@@ -29,9 +29,9 @@ function Airplane({ variant }: { variant: "near" | "far" }) {
   );
 }
 
-export default function LandingSeascape() {
+export default function LandingSeascape({ subtle = false }: { subtle?: boolean }) {
   return (
-    <div className="landing-seascape" aria-hidden="true">
+    <div className={`landing-seascape ${subtle ? "landing-seascape--subtle" : ""}`} aria-hidden="true">
       <div className="landing-seascape__sky" />
       <div className="landing-seascape__aurora" />
       <div className="landing-seascape__cloud landing-seascape__cloud--one" />

@@ -3,7 +3,6 @@ import { ArrowLeft, BookOpen, Clock, TrendingUp, Award, CheckCircle, GraduationC
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import TopBar from '@/components/TopBar';
-import StarField from '@/components/StarField';
 import { usePageTitle } from '@/hooks/usePageTitle';
 
 const EthiopianMatricExamPage = () => {
@@ -11,7 +10,6 @@ const EthiopianMatricExamPage = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-950 via-purple-900 to-indigo-950 pt-14 px-4 pb-4 md:p-8 md:pt-14 overflow-hidden relative">
-      <StarField starCount={40} shootingCount={2} />
       <TopBar />
 
       <div className="max-w-4xl mx-auto relative z-10">

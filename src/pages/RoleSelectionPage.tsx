@@ -2,14 +2,12 @@ import { useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { GraduationCap, ArrowRight } from 'lucide-react';
-import StarField from '@/components/StarField';
 
 const RoleSelectionPage = () => {
   const navigate = useNavigate();
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-950 via-violet-900 to-purple-950 flex items-center justify-center p-4 relative overflow-hidden">
-      <StarField />
       
       <div className="relative z-10 w-full max-w-4xl">
         <div className="text-center mb-12">

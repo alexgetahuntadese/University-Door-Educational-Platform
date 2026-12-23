@@ -9,7 +9,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { toast } from 'sonner';
 import { Loader2, Users, GraduationCap } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
-import StarField from '@/components/StarField';
 
 const AdminPage = () => {
   const navigate = useNavigate();
@@ -60,7 +59,6 @@ const AdminPage = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-950 via-violet-900 to-purple-950 p-4 relative overflow-hidden">
-      <StarField />
       <TopBar />
       <Card className="w-full max-w-md bg-white/10 backdrop-blur-lg border-white/20 relative z-10">
         <CardHeader className="text-center">

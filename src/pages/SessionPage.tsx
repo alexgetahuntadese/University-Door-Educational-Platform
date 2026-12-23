@@ -1,6 +1,5 @@
 import { useEffect, useState, useCallback, useMemo, useRef } from "react";
 import TopBar from "@/components/TopBar";
-import StarField from '@/components/StarField';
 import { useParams, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -229,7 +228,6 @@ const SessionPageContent = () => {
   if (!session && isLoadingRoom) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-purple-950 via-violet-900 to-purple-950 flex items-center justify-center overflow-hidden relative">
-        <StarField starCount={30} shootingCount={2} />
         <div className="text-white text-xl">{t('common.loading')}</div>
       </div>
     );
@@ -238,7 +236,6 @@ const SessionPageContent = () => {
   if (!session) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-purple-950 via-violet-900 to-purple-950 flex items-center justify-center p-4 overflow-hidden relative">
-        <StarField starCount={30} shootingCount={2} />
         <Card className="relative z-10 w-full max-w-md border-white/15 bg-white/10 text-center backdrop-blur-md">
           <CardContent className="p-7">
             <h1 className="text-xl font-semibold text-white">Unable to open this room</h1>
@@ -255,7 +252,6 @@ const SessionPageContent = () => {
   if (!isParticipant) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-purple-950 via-violet-900 to-purple-950 flex items-center justify-center p-4 overflow-hidden relative">
-        <StarField starCount={30} shootingCount={2} />
         <Card className="relative z-10 w-full max-w-md border-white/15 bg-white/10 text-center backdrop-blur-md">
           <CardContent className="p-7">
             <h1 className="text-xl font-semibold text-white">Join this room first</h1>
@@ -272,7 +268,6 @@ const SessionPageContent = () => {
   if (session.status === 'completed') {
     return (
       <div className="min-h-screen bg-gradient-to-br from-purple-950 via-violet-900 to-purple-950 p-4 overflow-hidden relative">
-        <StarField starCount={30} shootingCount={2} />
         <div className="max-w-2xl mx-auto">
           <Card className="bg-white/10 backdrop-blur-md border-white/20">
             <CardHeader className="text-center">
@@ -297,7 +292,6 @@ const SessionPageContent = () => {
   if (session.status === 'in_progress' && questions.length === 0) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-purple-950 via-violet-900 to-purple-950 flex items-center justify-center p-4 overflow-hidden relative">
-        <StarField starCount={30} shootingCount={2} />
         <Card className="relative z-10 w-full max-w-md border-white/15 bg-white/10 text-center backdrop-blur-md">
           <CardContent className="p-7">
             <h1 className="text-xl font-semibold text-white">Questions unavailable</h1>
@@ -331,7 +325,6 @@ const SessionPageContent = () => {
     if (!currentQuestion) {
       return (
         <div className="min-h-screen bg-gradient-to-br from-purple-950 via-violet-900 to-purple-950 flex items-center justify-center p-4 overflow-hidden relative">
-          <StarField starCount={30} shootingCount={2} />
           <Card className="relative z-10 w-full max-w-md border-white/15 bg-white/10 text-center backdrop-blur-md">
             <CardContent className="p-7">
               <h1 className="text-xl font-semibold text-white">Question unavailable</h1>
@@ -345,7 +338,6 @@ const SessionPageContent = () => {
 
     return (
       <div className="min-h-screen bg-gradient-to-br from-purple-950 via-violet-900 to-purple-950 p-4 overflow-hidden relative">
-        <StarField starCount={30} shootingCount={2} />
         <div className="max-w-4xl mx-auto">
           <ExamCountdown endsAt={session.exam_ends_at} />
           <div className="flex justify-between items-center mb-4">
@@ -396,7 +388,6 @@ const SessionPageContent = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-950 via-violet-900 to-purple-950 p-4 overflow-hidden relative">
-      <StarField starCount={30} shootingCount={2} />
       <div className="max-w-md mx-auto">
         {roomError && <p role="status" className="mb-4 rounded-lg border border-amber-300/20 bg-amber-950/30 px-3 py-2 text-sm text-amber-100">Room update issue: {roomError}</p>}
         <Button

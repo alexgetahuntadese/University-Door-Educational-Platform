@@ -1,4 +1,3 @@
-import StarField from '@/components/StarField';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Phone, Mail, MapPin, User } from 'lucide-react';
 import TopBar from "@/components/TopBar";
@@ -9,7 +8,6 @@ const ContactPage = () => {
   usePageTitle('Contact Us');
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-950 via-violet-900 to-purple-950 pt-14 px-4 pb-4 md:p-8 md:pt-14 overflow-hidden relative">
-      <StarField starCount={40} shootingCount={2} />
       <TopBar />
       <div className="max-w-4xl mx-auto">
         <div className="mb-8">

@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ArrowLeft, Play, CheckCircle, Clock, BookOpen, Target, Sparkles, GraduationCap, Lock, CreditCard } from 'lucide-react';
 import TopBar from "@/components/TopBar";
-import StarField from '@/components/StarField';
 import { useAuth } from "@/hooks/useAuth";
 import { grade12Mathematics } from '@/data/grade12Mathematics';
 import { grade12BiologyQuestions } from '@/data/grade12BiologyQuestions';
@@ -1092,7 +1091,6 @@ const ChaptersPage = () => {
 
   return (
     <div className="app-shell pt-14 px-4 pb-4 md:p-8 md:pt-14">
-      <StarField starCount={40} shootingCount={4} />
       <TopBar />
 
       <div className="max-w-6xl mx-auto relative z-10">

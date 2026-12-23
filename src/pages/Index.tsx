@@ -18,7 +18,6 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { customerContacts } from "@/lib/contactsData";
-import LandingSeascape from "@/components/LandingSeascape";
 import ExamRoomPreview from "@/components/ExamRoomPreview";
 import { useAuth } from "@/hooks/useAuth";
 import { usePageTitle } from "@/hooks/usePageTitle";
@@ -171,7 +170,6 @@ const Index = () => {
         />
       </div>
 
-      <LandingSeascape />
       <div className="relative z-10">
         {/* Top chrome */}
         <motion.header

@@ -4,7 +4,6 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, TrendingUp, Sparkles, Target, BookOpen, Clock, CheckCircle, HeartHandshake } from 'lucide-react';
 import TopBar from '@/components/TopBar';
-import StarField from '@/components/StarField';
 import { usePageTitle } from '@/hooks/usePageTitle';
 
 // Lazy load question data to reduce initial bundle size
@@ -93,7 +92,6 @@ const PredictedMatricPage = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-950 via-purple-900 to-indigo-950 pt-14 px-4 pb-4 md:p-8 md:pt-14 overflow-hidden relative">
-      <StarField />
       <TopBar />
 
       <div className="max-w-6xl mx-auto relative z-10">

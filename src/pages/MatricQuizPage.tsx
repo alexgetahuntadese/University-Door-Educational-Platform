@@ -7,7 +7,6 @@ import { Progress } from '@/components/ui/progress';
 import { ArrowLeft, CheckCircle2, XCircle, ChevronRight, Clock, Target, Brain, Lightbulb, RotateCcw, Eye } from 'lucide-react';
 import { getMatricQuestions, getMatricSubjectsForYear, MatricExamQuestion } from '@/data/matricExams';
 import TopBar from '@/components/TopBar';
-import StarField from '@/components/StarField';
 import { shuffleIndexedQuestionOptions } from '@/lib/quizUtils';
 import { useQuestionScroll } from '@/hooks/useQuestionScroll';
 
@@ -39,7 +38,6 @@ const MatricQuizPage = () => {
   if (questions.length === 0) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-purple-950 via-violet-900 to-purple-950 pt-14 px-4 pb-4 overflow-hidden relative flex items-center justify-center">
-        <StarField starCount={30} shootingCount={2} />
         <TopBar />
         <div className="text-center text-white relative z-10">
           <p className="text-xl mb-4">No questions available yet for {subject} ({yearNum} E.C.)</p>
@@ -150,7 +148,6 @@ const MatricQuizPage = () => {
 
     return (
       <div className="min-h-screen bg-gradient-to-br from-purple-950 via-violet-900 to-purple-950 pt-14 px-4 pb-4 overflow-hidden relative">
-        <StarField starCount={30} shootingCount={2} />
         <TopBar />
         <div className="max-w-lg mx-auto relative z-10 mt-20 text-center">
           <Card className="bg-white/[0.06] backdrop-blur-xl border-white/[0.1]">
@@ -196,7 +193,6 @@ const MatricQuizPage = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-950 via-violet-900 to-purple-950 pt-14 px-4 pb-4 overflow-hidden relative">
-      <StarField starCount={30} shootingCount={2} />
       <TopBar />
 
         <div className="max-w-4xl mx-auto relative z-10">

@@ -8,7 +8,6 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ArrowLeft, BookOpen, Clock, Target, Sparkles, GraduationCap } from 'lucide-react';
 import TopBar from "@/components/TopBar";
-import StarField from '@/components/StarField';
 import { grade9Subjects } from '@/data/grade9Subjects';
 import { grade10Subjects } from '@/data/grade10Subjects';
 import { grade11Subjects } from '@/data/grade11Subjects';
@@ -330,7 +329,6 @@ const SubjectsPage = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-950 via-violet-900 to-purple-950 pt-14 px-4 pb-4 md:p-8 md:pt-14 overflow-hidden relative">
-      <StarField starCount={40} shootingCount={4} />
       <TopBar />
 
       <div className="max-w-6xl mx-auto relative z-10">

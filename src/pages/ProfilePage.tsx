@@ -1,6 +1,5 @@
 
 import { useState, useEffect } from 'react';
-import StarField from '@/components/StarField';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -93,7 +92,6 @@ const ProfilePage = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-950 via-violet-900 to-purple-950 pt-14 px-4 pb-4 md:p-8 md:pt-14 overflow-hidden relative">
-      <StarField starCount={40} shootingCount={2} />
       <TopBar />
       <div className="max-w-2xl mx-auto">
         <div className="flex items-center gap-4 mb-8">

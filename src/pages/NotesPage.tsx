@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, BookOpen, GraduationCap, NotebookPen, Sparkles } from "lucide-react";
 import TopBar from "@/components/TopBar";
-import StarField from "@/components/StarField";
 import { Button } from "@/components/ui/button";
 import { notesByGrade } from "@/lib/notesData";
 import { usePageTitle } from '@/hooks/usePageTitle';
@@ -13,7 +12,6 @@ const NotesPage = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-950 via-violet-900 to-purple-950 pt-14 px-4 pb-4 md:p-8 md:pt-14 overflow-hidden relative">
-      <StarField starCount={50} shootingCount={4} />
       <TopBar />
 
       <div className="max-w-5xl mx-auto relative z-10">

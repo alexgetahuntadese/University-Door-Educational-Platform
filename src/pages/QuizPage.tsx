@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import StarField from '@/components/StarField';
 import { useParams, useNavigate, Navigate } from 'react-router-dom';
 import { grade12Mathematics } from '@/data/grade12Mathematics';
 import { grade12PhysicsQuestions } from '@/data/grade12PhysicsQuestions';
@@ -587,7 +586,6 @@ const QuizPage = () => {
   if (error) {
     return (
     <div className="app-shell container mx-auto pt-14 px-4 pb-4">
-      <StarField starCount={30} shootingCount={2} />
       <TopBar />
         <div className="flex items-center mb-6">
           <Button
@@ -647,7 +645,6 @@ const QuizPage = () => {
   if (!subject || !chapterId || !difficulty) {
     return (
     <div className="app-shell container mx-auto pt-14 px-4 pb-4">
-      <StarField starCount={30} shootingCount={2} />
       <TopBar />
         <div className="flex items-center mb-6">
           <Button
@@ -676,7 +673,6 @@ const QuizPage = () => {
   if (questions.length === 0) {
     return (
     <div className="app-shell container mx-auto pt-14 px-4 pb-4">
-      <StarField starCount={30} shootingCount={2} />
       <TopBar />
         <div className="flex items-center mb-6">
           <Button
@@ -730,7 +726,6 @@ const QuizPage = () => {
   if (!currentQuestion) {
     return (
     <div className="app-shell container mx-auto pt-14 px-4 pb-4">
-      <StarField starCount={30} shootingCount={2} />
       <TopBar />
         <div className="flex items-center mb-6">
           <Button
@@ -760,7 +755,6 @@ const QuizPage = () => {
 
   return (
     <div className="app-shell container mx-auto pt-14 px-4 pb-4">
-      <StarField starCount={30} shootingCount={2} />
       <TopBar />
       <div className="mb-6">
         <Button

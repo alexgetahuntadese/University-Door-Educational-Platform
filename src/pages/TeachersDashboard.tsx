@@ -8,7 +8,6 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Users, Search, Filter, TrendingUp, TrendingDown, BookOpen, CheckCircle, XCircle, ArrowLeft, Plus } from 'lucide-react';
 import TopBar from '@/components/TopBar';
-import StarField from '@/components/StarField';
 import { useAuth } from '@/contexts/auth-context';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
@@ -241,7 +240,6 @@ const TeachersDashboard = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-950 via-violet-900 to-purple-950 pt-14 px-4 pb-4 md:p-8 md:pt-14 overflow-hidden relative">
-      <StarField />
       <TopBar />
 
       <div className="max-w-7xl mx-auto relative z-10 mt-8">

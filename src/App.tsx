@@ -7,13 +7,19 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { NetworkStatusIndicator } from "@/components/NetworkStatusIndicator";
 import { NotificationPermissionRequest } from "@/components/NotificationPermissionRequest";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 import AuthProvider from "@/contexts/AuthContextSupabase";
 import RequireAuth from "@/components/auth/RequireAuth";
 import { Suspense, lazy } from "react";
 import { Loader2 } from "lucide-react";
+import LandingSeascape from "@/components/LandingSeascape";
+
+function SiteSky() {
+  const { pathname } = useLocation();
+  return <LandingSeascape subtle={pathname !== "/"} />;
+}
 
 // Lazy load components for code splitting
 const Index = lazy(() => import("./pages/Index"));
@@ -102,6 +108,7 @@ const App = () => (
             <Toaster />
             <Sonner />
             <BrowserRouter future={{ v7_startTransition: true }}>
+              <SiteSky />
               <RouteMetadata />
               <Analytics />
               <Suspense fallback={<PageLoader />}>

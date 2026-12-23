@@ -26,7 +26,7 @@ export const om: TranslationKeys = {
     noQuestionsAvailable: 'Qormaanni hin argamne.',
   },
   index: {
-    title: 'Simple Road',
+    title: 'EthioMatric',
     subtitle: 'Waltajjii Barnoota Ammayyaa Barattoota Itoophiyaa',
     gradeInfo: 'Sadarkaa 1-12 • Qormaata Waliin-hirmaachisu • Adeemsa Hordofuu',
     exploreSubjects: 'Barnootaalee Qoradhu',

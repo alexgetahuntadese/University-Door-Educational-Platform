@@ -4,8 +4,8 @@ import { useLocation } from 'react-router-dom';
 const SITE_URL = 'https://www.ethiomatric.com.et';
 
 const pageDescriptions: Record<string, string> = {
-  'Career Simulator': 'Explore career paths, compare interests, and plan possible next steps after secondary school with Simple Road career guidance.',
-  'Contact Us': 'Contact Simple Road for help with Ethiopian student study notes, quizzes, matric past papers, or your account.',
+  'Career Simulator': 'Explore career paths, compare interests, and plan possible next steps after secondary school with EthioMatric career guidance.',
+  'Contact Us': 'Contact EthioMatric for help with Ethiopian student study notes, quizzes, matric past papers, or your account.',
   'Ethiopian Matric Exam Guide': 'Learn how Ethiopia’s university entrance exam works, how to prepare by subject, and where to practise with matric past papers.',
   'Virtual Exam Room': 'Join or create a timed online practice exam room to prepare with classmates for Ethiopian school and entrance exams.',
   'Grade 12 EUEE Exam Guide': 'Explore the Grade 12 Ethiopian University Entrance Examination structure, subjects, scoring, and preparation advice.',
@@ -73,7 +73,7 @@ const routeTitles: Record<string, string> = {
   '/exam-room': 'Timed Online Exam Room',
   '/books': 'Ethiopian Textbooks by Grade',
   '/career-simulator': 'Career Guidance for Students',
-  '/contact': 'Contact Simple Road',
+  '/contact': 'Contact EthioMatric',
   '/ethiopian-matric-exam': 'Ethiopian Matric Exam Guide',
   '/grade-12-euee-exam': 'Grade 12 EUEE Exam Guide',
   '/past-papers-ethiopia': 'Ethiopian Past Papers Guide',
@@ -92,8 +92,8 @@ export const RouteMetadata = () => {
     const title = routeTitles[path] ??
       (parts[0] === 'notes' && parts[1] ? `Grade ${parts[1]} ${parts[2] ? parts[2] + ' ' : ''}Study Notes` :
        parts[0] === 'grade' && parts[1] ? `Grade ${parts[1]} ${parts[3] ? parts[3] + ' ' : ''}Subjects and Quizzes` :
-       'Simple Road');
-    applyMetadata(`${title} | Simple Road`, pageDescriptions[title] ?? 'Ethiopian study notes, quizzes, matric past papers and exam preparation on Simple Road.', pathname);
+       'EthioMatric');
+    applyMetadata(`${title} | EthioMatric`, pageDescriptions[title] ?? 'Ethiopian study notes, quizzes, matric past papers and exam preparation on EthioMatric.', pathname);
   }, [pathname]);
   return null;
 };
@@ -101,14 +101,14 @@ export const RouteMetadata = () => {
 export const usePageTitle = (title: string, pageDescription?: string) => {
   const { pathname } = useLocation();
   useEffect(() => {
-    const description = pageDescription ?? pageDescriptions[title] ?? `${title} on Simple Road, a free Ethiopian student learning platform for study notes, quizzes, and matric exam preparation.`;
-    applyMetadata(`${title} | Simple Road`, description, pathname);
+    const description = pageDescription ?? pageDescriptions[title] ?? `${title} on EthioMatric, a free Ethiopian student learning platform for study notes, quizzes, and matric exam preparation.`;
+    applyMetadata(`${title} | EthioMatric`, description, pathname);
   }, [title, pageDescription, pathname]);
 };
 
 export const useFullPageTitle = (title: string) => {
   const { pathname } = useLocation();
   useEffect(() => {
-    applyMetadata(title, pageDescriptions[title] ?? 'Simple Road Ethiopian student learning platform.', pathname);
+    applyMetadata(title, pageDescriptions[title] ?? 'EthioMatric Ethiopian student learning platform.', pathname);
   }, [title, pathname]);
 };

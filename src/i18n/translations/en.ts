@@ -24,7 +24,7 @@ export const en = {
     noQuestionsAvailable: 'No questions available for this quiz.',
   },
   index: {
-    title: 'Simple Road',
+    title: 'EthioMatric',
     subtitle: 'Advanced Learning Platform for Ethiopian Students',
     gradeInfo: 'Grades 1-12 • Interactive Quizzes • Progress Tracking',
     exploreSubjects: 'Explore Subjects',

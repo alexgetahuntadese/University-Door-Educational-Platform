@@ -26,7 +26,7 @@ export const am: TranslationKeys = {
     noQuestionsAvailable: 'ጥያቄዎች አልተገኙም።',
   },
   index: {
-    title: 'Simple Road',
+    title: 'EthioMatric',
     subtitle: 'ለኢትዮጵያ ተማሪዎች ዘመናዊ የትምህርት መድረክ',
     gradeInfo: 'ክፍል 1-12 • የጋራ ፈተና • ሂደት ክትትል',
     exploreSubjects: 'ትምህርቶችን ያስሱ',

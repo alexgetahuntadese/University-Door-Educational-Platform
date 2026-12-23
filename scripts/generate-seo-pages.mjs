@@ -13,7 +13,7 @@ const topPages = [
   ['exam-room', 'Online Exam Room', 'Create or join a timed online practice exam room with classmates.'],
   ['career-simulator', 'Career Guidance for Students', 'Explore career paths and plan your next steps after secondary school.'],
   ['books', 'Ethiopian Textbooks by Grade', 'Browse student textbooks by grade and subject, with book previews and PDF access.'],
-  ['contact', 'Contact Simple Road', 'Find contact information for help with study notes, quizzes, matric past papers and your account.'],
+  ['contact', 'Contact EthioMatric', 'Find contact information for help with study notes, quizzes, matric past papers and your account.'],
   ['ethiopian-matric-exam', 'Ethiopian Matric Exam Guide', 'Learn about the Ethiopian university entrance exam and prepare with past papers.'],
   ['grade-12-euee-exam', 'Grade 12 EUEE Exam Guide', 'Explore the Grade 12 Ethiopian University Entrance Examination structure, subjects and preparation advice.'],
   ['past-papers-ethiopia', 'Ethiopian Past Papers Guide', 'Find Ethiopian matric past papers by year, stream and subject.'],
@@ -63,10 +63,10 @@ const relatedLinks = (url) => {
   ].join('');
 };
 const replaceRoot = (html, content) => html.replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root">${content}</div>`);
-const rootContent = (title, description, url, chapters = []) => `<main class="seo-preview"><div class="seo-preview__content"><a class="seo-preview__brand" href="/"><img src="/logo.svg" alt="" />Simple Road</a><h1>${escape(title)}</h1><p>${escape(description)}</p>${chapters.length ? `<section class="seo-preview__chapters"><h2>Chapters in this subject</h2><ul>${chapters.map((chapter) => `<li>${escape(chapter)}</li>`).join('')}</ul></section>` : ''}<nav aria-label="Study resources"><ul>${relatedLinks(url)}</ul></nav></div></main>`;
+const rootContent = (title, description, url, chapters = []) => `<main class="seo-preview"><div class="seo-preview__content"><a class="seo-preview__brand" href="/"><img src="/logo.svg" alt="" />EthioMatric</a><h1>${escape(title)}</h1><p>${escape(description)}</p>${chapters.length ? `<section class="seo-preview__chapters"><h2>Chapters in this subject</h2><ul>${chapters.map((chapter) => `<li>${escape(chapter)}</li>`).join('')}</ul></section>` : ''}<nav aria-label="Study resources"><ul>${relatedLinks(url)}</ul></nav></div></main>`;
 for (const [url, { title, description, chapters }] of pages) {
   const canonical = `${origin}${url}`;
-  const fullTitle = `${title} | Simple Road`;
+  const fullTitle = `${title} | EthioMatric`;
   let html = template.replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(fullTitle)}</title>`)
     .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${escape(description)}" />`)
     .replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${canonical}" />`)
@@ -77,7 +77,7 @@ for (const [url, { title, description, chapters }] of pages) {
     .replace(/<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${escape(description)}" />`)
     .replace(/<meta name="twitter:url"[^>]*>/, `<meta name="twitter:url" content="${canonical}" />`)
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
-  const data = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url: canonical, isPartOf: { '@type': 'WebSite', name: 'Simple Road', url: `${origin}/` } }).replaceAll('<', '\\u003c');
+  const data = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url: canonical, isPartOf: { '@type': 'WebSite', name: 'EthioMatric', url: `${origin}/` } }).replaceAll('<', '\\u003c');
   html = html.replace('</head>', `<script type="application/ld+json">${data}</script></head>`);
   html = replaceRoot(html, rootContent(title, description, url, chapters));
   const file = path.join('dist/seo-pages', `${url.slice(1)}.html`);
@@ -87,11 +87,11 @@ for (const [url, { title, description, chapters }] of pages) {
 await writeFile('dist/index.html', replaceRoot(template, rootContent('Online Exam Room and Ethiopian Study Resources', 'Create or join an online exam room, practise with classmates and explore Grade 9–12 study notes, quizzes and matric past papers.', '/')));
 // Serve private and interactive routes with noindex in the initial HTML as well.
 const noindexHtml = replaceRoot(template
-  .replace(/<title>[\s\S]*?<\/title>/, '<title>Simple Road</title>')
+  .replace(/<title>[\s\S]*?<\/title>/, '<title>EthioMatric</title>')
   .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, nofollow" />')
   .replace(/<link rel="canonical"[^>]*>/, '')
   .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, ''),
-  '<main class="seo-preview"><div class="seo-preview__content"><p>Loading Simple Road…</p></div></main>');
+  '<main class="seo-preview"><div class="seo-preview__content"><p>Loading EthioMatric…</p></div></main>');
 await writeFile('dist/noindex.html', noindexHtml);
 const urls = ['/', ...pages.keys()];
 await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((url) => `  <url><loc>${escape(origin + url)}</loc></url>`).join('\n')}\n</urlset>\n`);

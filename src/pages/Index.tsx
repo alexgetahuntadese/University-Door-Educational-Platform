@@ -100,7 +100,7 @@ const PAGE_BG = "#10081f"; /* deep violet base — matches predicted tile */
 const fadeUp = { initial: false, animate: { opacity: 1, y: 0 } } as const;
 
 const Index = () => {
-  usePageTitle("Online Exam Room & Ethiopian Study Resources", "Create or join an online exam room on Simple Road. Practise with classmates and explore Ethiopian Grade 9–12 quizzes, notes and matric past papers.");
+  usePageTitle("Online Exam Room & Ethiopian Study Resources", "Create or join an online exam room on EthioMatric. Practise with classmates and explore Ethiopian Grade 9–12 quizzes, notes and matric past papers.");
   const { isTeacher, isAdmin, isAuthenticated } = useAuth();
   const isTeacherOrAdmin = isTeacher || isAdmin;
   const items = isTeacher || isAdmin
@@ -186,7 +186,7 @@ const Index = () => {
             >
               <img src="/logo.svg" alt="" className="h-9 w-9 opacity-95 transition-transform group-hover:scale-105" />
               <span className="text-sm font-semibold tracking-wide text-white/90">
-                Simple Road<span className="text-amber-400/80">.</span>
+                EthioMatric<span className="text-amber-400/80">.</span>
               </span>
             </Link>
             <nav className="flex items-center gap-1 sm:gap-2">
@@ -211,7 +211,7 @@ const Index = () => {
             <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
               <motion.div {...fadeUp} transition={{ duration: 0.45 }} className="lg:col-span-7">
                 <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-widest text-amber-200">
-                  <Sparkles className="h-4 w-4" aria-hidden /> Simple Road
+                  <Sparkles className="h-4 w-4" aria-hidden /> EthioMatric
                 </p>
                 <h1 id="exam-room-heading" className="text-balance text-5xl font-bold leading-tight tracking-tight text-white sm:text-6xl lg:text-7xl">
                   Online Exam <span className="text-amber-300">Room</span>
@@ -371,7 +371,7 @@ const Index = () => {
                   to="/contact"
                   className="mt-2 inline-flex w-fit items-center gap-2 text-sm font-semibold text-amber-200 underline decoration-amber-500/40 underline-offset-4 hover:text-white md:mt-0"
                 >
-                  Contact Simple Road for Student Support
+                  Contact EthioMatric for Student Support
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </div>
@@ -424,7 +424,7 @@ const Index = () => {
                 </p>
                 <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-white/35">
                   <MapPin className="h-3.5 w-3.5 text-amber-500/50" aria-hidden />
-                  © 2026 Simple Road. All rights reserved.
+                  © 2026 EthioMatric. All rights reserved.
                 </p>
               </div>
               <img src="/logo.svg" alt="" className="h-12 w-12 opacity-80 md:h-14 md:w-14" aria-hidden />

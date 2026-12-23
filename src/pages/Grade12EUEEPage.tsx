@@ -39,7 +39,7 @@ const Grade12EUEEPage = () => {
         >
           <Link to="/">
           <ArrowLeft className="h-4 w-4 mr-2" />
-          Simple Road Home
+          EthioMatric Home
           </Link>
         </Button>
 

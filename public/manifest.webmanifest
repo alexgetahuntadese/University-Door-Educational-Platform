@@ -1,6 +1,6 @@
 {
-  "name": "Simple Road - Offline Study App",
-  "short_name": "Simple Road",
+  "name": "EthioMatric - Offline Study App",
+  "short_name": "EthioMatric",
   "description": "Offline-first study app for Ethiopian students with quizzes, notes, books, and progress tracking.",
   "start_url": "/",
   "scope": "/",

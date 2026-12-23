@@ -19,6 +19,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 import { customerContacts } from "@/lib/contactsData";
 import StarField from "@/components/StarField";
+import ExamRoomPreview from "@/components/ExamRoomPreview";
 import { useAuth } from "@/hooks/useAuth";
 import { usePageTitle } from "@/hooks/usePageTitle";
 
@@ -219,7 +220,7 @@ const Index = () => {
                   Create a practice exam or join your classmates with a room code. Start together and answer questions at your own pace.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <Link to="/exam-room/create" className="inline-flex items-center gap-2 rounded-full bg-amber-400 px-6 py-3 font-semibold text-slate-950 shadow-lg transition hover:bg-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300">
+                  <Link to="/exam-room/create" className="exam-action inline-flex items-center gap-2 rounded-full bg-amber-400 px-6 py-3 font-semibold text-slate-950 shadow-lg transition hover:bg-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300">
                     <DoorOpen className="h-5 w-5" aria-hidden /> Create Room
                   </Link>
                   <Link to="/exam-room/join" className="inline-flex items-center gap-2 rounded-full border border-violet-300/40 bg-violet-900/60 px-6 py-3 font-semibold text-white transition hover:bg-violet-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-300">
@@ -231,24 +232,7 @@ const Index = () => {
                 </Link>
               </motion.div>
               <motion.div {...fadeUp} transition={{ duration: 0.45, delay: 0.05 }} className="lg:col-span-5">
-                <div className="rounded-3xl border border-violet-300/20 bg-gradient-to-br from-violet-900/70 via-[#241443] to-indigo-950 p-6 shadow-2xl shadow-violet-950/50 md:p-8">
-                  <div className="mb-6 inline-flex rounded-2xl border border-amber-300/20 bg-amber-400/10 p-4 text-amber-200">
-                    <Users className="h-8 w-8" aria-hidden />
-                  </div>
-                  <h2 className="text-2xl font-semibold text-white">How it works</h2>
-                  <ol className="mt-5 space-y-4">
-                    {[
-                      "Create a room with your grade, subject and difficulty.",
-                      "Share the room code so classmates can join.",
-                      "Start the exam and follow the leaderboard.",
-                    ].map((step, index) => (
-                      <li key={step} className="flex items-start gap-3 text-sm leading-relaxed text-white/80">
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-violet-400/20 font-semibold text-violet-100">{index + 1}</span>
-                        <span className="pt-0.5">{step}</span>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
+                <ExamRoomPreview />
               </motion.div>
             </div>
           </section>

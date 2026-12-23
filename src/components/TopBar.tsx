@@ -52,7 +52,7 @@ const TopBar = () => {
   };
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 border-b border-white/[0.12] bg-purple-950/90 px-3 py-2 shadow-[0_10px_35px_rgba(10,10,30,0.35)] backdrop-blur-xl sm:px-4">
+    <div className="site-topbar fixed top-0 left-0 right-0 z-50 border-b border-white/[0.12] bg-purple-950/90 px-3 py-2 shadow-[0_10px_35px_rgba(10,10,30,0.35)] backdrop-blur-xl sm:px-4">
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           {/* Mobile Sheet Navigation */}

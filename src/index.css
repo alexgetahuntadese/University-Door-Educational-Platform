@@ -230,3 +230,94 @@
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 }
+
+/* Exam room walkthrough */
+.exam-preview {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(196, 181, 253, .28);
+  border-radius: 1.75rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: linear-gradient(135deg, #35205d, #20143e 60%, #181743);
+  box-shadow: 0 20px 55px rgba(20, 8, 48, .45);
+}
+.exam-preview__glow {
+  position: absolute;
+  z-index: -1;
+  inset: -45%;
+  background: radial-gradient(ellipse at center, rgba(167, 139, 250, .22), transparent 48%);
+  animation: exam-drift 12s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.exam-preview__screen {
+  border: 1px solid rgba(196, 181, 253, .2);
+  border-radius: 1.25rem;
+  background: rgba(20, 12, 43, .6);
+  padding: 1.25rem;
+  animation: exam-screen-in .28s ease-out both;
+}
+.exam-preview__row {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .65rem .8rem;
+  border-radius: .7rem;
+  background: rgba(167, 139, 250, .1);
+  color: #ede9fe;
+  font-size: .875rem;
+  animation: exam-row-in .3s ease-out both;
+}
+.exam-preview__step {
+  border: 1px solid rgba(196, 181, 253, .25);
+  border-radius: .75rem;
+  padding: .65rem .35rem;
+  color: #ddd6fe;
+  font-size: .875rem;
+  font-weight: 600;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.exam-preview__step:hover, .exam-preview__step--active {
+  background: #fbbf24;
+  border-color: #fbbf24;
+  color: #281b0a;
+}
+.exam-preview__step:focus-visible, .exam-action:focus-visible {
+  outline: 2px solid #fcd34d;
+  outline-offset: 3px;
+}
+.exam-action { transition: transform .2s ease, box-shadow .2s ease; }
+.exam-action:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(251, 191, 36, .3); }
+.exam-action:active { transform: translateY(0); }
+@keyframes exam-drift {
+  from { transform: translate(-12%, -10%) rotate(-15deg); }
+  to { transform: translate(15%, 12%) rotate(20deg); }
+}
+@keyframes exam-screen-in {
+  from { transform: translateY(7px); }
+  to { transform: translateY(0); }
+}
+@keyframes exam-row-in {
+  from { opacity: .45; transform: translateX(7px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exam-preview__glow, .exam-preview__screen, .exam-preview__row { animation: none; }
+  .exam-action, .exam-preview__step { transition: none; }
+  .exam-action:hover, .exam-action:active { transform: none; }
+}
+
+.site-topbar button { transition: background-color .2s ease, color .2s ease, transform .2s ease; }
+.site-topbar button:active { transform: scale(.96); }
+.exam-option-card { transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
+@media (hover: hover) {
+  .exam-option-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(196, 181, 253, .55);
+    box-shadow: 0 14px 32px rgba(38, 15, 76, .4);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-topbar button, .exam-option-card { transition: none; }
+  .site-topbar button:active, .exam-option-card:hover { transform: none; }
+}

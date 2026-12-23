@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, DoorOpen, Plus, Sparkles, Users, Zap } from "lucide-react";
 import StarField from "@/components/StarField";
+import ExamRoomPreview from "@/components/ExamRoomPreview";
 import TopBar from "@/components/TopBar";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { usePageTitle } from "@/hooks/usePageTitle";
@@ -36,7 +37,7 @@ const ExamRoomPage = () => {
         </Card>
 
         <div className="grid gap-5 md:grid-cols-2">
-          <Card className="border-white/20 bg-white/10 backdrop-blur-md">
+          <Card className="exam-option-card border-white/20 bg-white/10 backdrop-blur-md">
             <CardContent className="flex h-full flex-col p-6">
               <Plus className="mb-4 h-8 w-8 text-purple-200" />
               <h2 className="text-xl font-semibold text-white">Create Room</h2>
@@ -46,7 +47,7 @@ const ExamRoomPage = () => {
               </Link>
             </CardContent>
           </Card>
-          <Card className="border-white/20 bg-white/10 backdrop-blur-md">
+          <Card className="exam-option-card border-white/20 bg-white/10 backdrop-blur-md">
             <CardContent className="flex h-full flex-col p-6">
               <DoorOpen className="mb-4 h-8 w-8 text-pink-200" />
               <h2 className="text-xl font-semibold text-white">Join Room</h2>
@@ -57,6 +58,7 @@ const ExamRoomPage = () => {
             </CardContent>
           </Card>
         </div>
+        <div className="mt-8 max-w-xl"><ExamRoomPreview /></div>
         {!isCloudflareRoomsConfigured && (
           <p role="status" className="mt-6 rounded-xl border border-white/15 bg-white/5 p-4 text-sm text-white/75">
             Shared rooms are currently unavailable in this environment. Rooms created here are limited to this browser.

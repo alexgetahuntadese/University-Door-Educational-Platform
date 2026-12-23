@@ -99,7 +99,7 @@ const PAGE_BG = "#10081f"; /* deep violet base — matches predicted tile */
 const fadeUp = { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 } };
 
 const Index = () => {
-  usePageTitle("Ethiopian Matric Exam Prep, Notes & Past Papers", "Prepare for Ethiopia’s university entrance exam with Grade 9–12 study notes, quizzes, matric past papers and career guidance.");
+  usePageTitle("Online Exam Room & Ethiopian Study Resources", "Create or join an online exam room on Simple Road. Practise with classmates and explore Ethiopian Grade 9–12 quizzes, notes and matric past papers.");
   const { isTeacher, isAdmin, isAuthenticated } = useAuth();
   const isTeacherOrAdmin = isTeacher || isAdmin;
   const items = isTeacher || isAdmin
@@ -196,110 +196,58 @@ const Index = () => {
                 Contact
               </Link>
               <Link
-                to="/grades"
+                to="/exam-room"
                 className="rounded-full bg-gradient-to-r from-amber-500 to-orange-500 px-3 py-1.5 text-xs font-semibold text-amber-950 shadow-md shadow-amber-900/30 transition-transform hover:scale-[1.02] sm:px-4 sm:text-sm"
               >
-                Explore Study Resources
+                Online Exam Room
               </Link>
             </nav>
           </div>
         </motion.header>
 
         <main>
-          {/* Hero — editorial split */}
-          <section className="mx-auto max-w-6xl px-4 pb-16 pt-10 md:pb-20 md:pt-14">
-            <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-8">
-              <motion.div
-                {...fadeUp}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="lg:col-span-7"
-              >
-                <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.25em] text-amber-200/90">
-                  <Sparkles className="h-3.5 w-3.5 text-amber-400" aria-hidden />
-                  Elite education
+          <section className="mx-auto max-w-6xl px-4 pb-14 pt-10 md:pb-20 md:pt-16" aria-labelledby="exam-room-heading">
+            <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+              <motion.div {...fadeUp} transition={{ duration: 0.45 }} className="lg:col-span-7">
+                <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-widest text-amber-200">
+                  <Sparkles className="h-4 w-4" aria-hidden /> Simple Road
                 </p>
-                <h1 className="text-balance font-light leading-[0.95] tracking-tight text-white md:leading-[0.92]">
-                  <span className="block text-4xl sm:text-5xl md:text-6xl lg:text-7xl">Ethiopian Matric Exam (EUEE)</span>
-                  <span className="mt-1 block bg-gradient-to-r from-amber-200 via-amber-400 to-orange-300 bg-clip-text text-5xl font-semibold text-transparent sm:text-6xl md:text-7xl lg:text-8xl">
-                    Preparation Platform for Grade 9–12 Students in Ethiopia
-                  </span>
+                <h1 id="exam-room-heading" className="text-balance text-5xl font-bold leading-tight tracking-tight text-white sm:text-6xl lg:text-7xl">
+                  Online Exam <span className="text-amber-300">Room</span>
                 </h1>
-                <p className="mt-8 max-w-xl text-pretty text-base leading-relaxed text-white/55 md:text-lg">
-                  Simple Road helps Ethiopian students in Grades 9–12 prepare for the Ethiopian University Entrance Examination (EUEE) with matric past papers, study notes, interactive quizzes, and practice exams.
+                <p className="mt-5 max-w-xl text-pretty text-lg leading-relaxed text-white/75 md:text-xl">
+                  Create a practice exam or join your classmates with a room code. Start together and answer questions at your own pace.
                 </p>
-                <div className="mt-10 flex flex-wrap items-center gap-4">
-                  <Link
-                    to="/grades"
-                    className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-900 shadow-xl transition-transform hover:scale-[1.02] hover:bg-amber-50"
-                  >
-                    Browse Grade 9–12 Lessons and Quizzes
-                    <ArrowUpRight className="h-4 w-4" aria-hidden />
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Link to="/exam-room/create" className="inline-flex items-center gap-2 rounded-full bg-amber-400 px-6 py-3 font-semibold text-slate-950 shadow-lg transition hover:bg-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300">
+                    <DoorOpen className="h-5 w-5" aria-hidden /> Create Room
                   </Link>
-                  <Link
-                    to="/matric"
-                    className="text-sm font-medium text-amber-200/90 underline decoration-amber-500/40 underline-offset-4 transition-colors hover:text-amber-100"
-                  >
-                    Practice Ethiopian Matric Past Papers
+                  <Link to="/exam-room/join" className="inline-flex items-center gap-2 rounded-full border border-violet-300/40 bg-violet-900/60 px-6 py-3 font-semibold text-white transition hover:bg-violet-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-300">
+                    <Users className="h-5 w-5" aria-hidden /> Join Room
                   </Link>
                 </div>
-
-                {/* Role Selection Cards */}
-                <div className="mt-12 grid gap-6">
-                  <Link
-                    to="/grades"
-                    className="group relative overflow-hidden rounded-2xl border border-cyan-500/35 bg-gradient-to-br from-cyan-500/20 via-slate-950/80 to-slate-950 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/55 hover:shadow-cyan-500/15"
-                  >
-                    <div className="pointer-events-none absolute -right-6 top-0 h-32 w-32 rounded-full blur-2xl bg-cyan-500/30 transition-opacity group-hover:opacity-100" />
-                    <div className="relative flex h-full flex-col">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-cyan-300/30 bg-cyan-950/80 text-cyan-100 shadow-inner">
-                        <GraduationCap className="h-6 w-6" aria-hidden />
-                      </div>
-                      <div className="mt-4">
-                        <h3 className="text-xl font-semibold text-white">Student</h3>
-                        <p className="mt-2 text-sm text-white/50">
-                          Explore learning materials and practice with interactive quizzes
-                        </p>
-                      </div>
-                      <div className="mt-4 flex items-center gap-2 text-cyan-300/70">
-                        <span className="text-sm font-medium">Explore Grade 9–12 Lessons and Quizzes</span>
-                        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                      </div>
-                    </div>
-                  </Link>
-
-
-                </div>
+                <Link to="/exam-room" className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-amber-200 underline underline-offset-4">
+                  Explore the exam room <ArrowUpRight className="h-4 w-4" aria-hidden />
+                </Link>
               </motion.div>
-
-              <motion.div
-                {...fadeUp}
-                transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="relative lg:col-span-5"
-              >
-                <div className="relative overflow-hidden rounded-3xl border border-violet-400/15 bg-gradient-to-br from-violet-950/50 via-white/[0.06] to-indigo-950/60 p-6 shadow-2xl shadow-violet-950/50 ring-1 ring-violet-400/10 backdrop-blur-md md:p-8">
-                  <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-amber-500/20 blur-3xl" />
-                  <div className="absolute -bottom-8 -left-8 h-32 w-32 rounded-full bg-violet-500/20 blur-3xl" />
-                  <div className="relative flex flex-col items-center text-center">
-                    <img src="/logo.svg" alt="Simple Road logo" className="mb-6 h-24 w-24 opacity-95 md:h-28 md:w-28" />
-                    <p className="text-xs font-medium uppercase tracking-[0.2em] text-white/35">Since 2026</p>
-                    <p className="mt-3 text-sm leading-relaxed text-white/60">
-                      One journey: learn, practise, sit exams, plan what comes next.
-                    </p>
-                    <div className="mt-8 grid w-full grid-cols-3 gap-3 border-t border-white/10 pt-6 text-center">
-                      <div>
-                        <p className="text-2xl font-semibold text-amber-200 md:text-3xl">9–12</p>
-                        <p className="mt-1 text-[10px] font-medium uppercase tracking-wider text-white/40">Grades</p>
-                      </div>
-                      <div>
-                        <p className="text-2xl font-semibold text-amber-200 md:text-3xl">2</p>
-                        <p className="mt-1 text-[10px] font-medium uppercase tracking-wider text-white/40">Streams</p>
-                      </div>
-                      <div>
-                        <p className="text-2xl font-semibold text-amber-200 md:text-3xl">∞</p>
-                        <p className="mt-1 text-[10px] font-medium uppercase tracking-wider text-white/40">Practice</p>
-                      </div>
-                    </div>
+              <motion.div {...fadeUp} transition={{ duration: 0.45, delay: 0.05 }} className="lg:col-span-5">
+                <div className="rounded-3xl border border-violet-300/20 bg-gradient-to-br from-violet-900/70 via-[#241443] to-indigo-950 p-6 shadow-2xl shadow-violet-950/50 md:p-8">
+                  <div className="mb-6 inline-flex rounded-2xl border border-amber-300/20 bg-amber-400/10 p-4 text-amber-200">
+                    <Users className="h-8 w-8" aria-hidden />
                   </div>
+                  <h2 className="text-2xl font-semibold text-white">How it works</h2>
+                  <ol className="mt-5 space-y-4">
+                    {[
+                      "Create a room with your grade, subject and difficulty.",
+                      "Share the room code so classmates can join.",
+                      "Start the exam and follow the leaderboard.",
+                    ].map((step, index) => (
+                      <li key={step} className="flex items-start gap-3 text-sm leading-relaxed text-white/80">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-violet-400/20 font-semibold text-violet-100">{index + 1}</span>
+                        <span className="pt-0.5">{step}</span>
+                      </li>
+                    ))}
+                  </ol>
                 </div>
               </motion.div>
             </div>
@@ -315,10 +263,10 @@ const Index = () => {
               >
                 <div>
                   <h2 id="nav-heading" className="text-2xl font-semibold tracking-tight text-white md:text-3xl">
-                    Choose your path
+                    More study resources
                   </h2>
                   <p className="mt-2 max-w-lg text-sm text-white/45 md:text-base">
-                    Tiles open the matching area of the app. Create or join a live quiz in the Exam Room.
+                    Explore lessons, study notes, matric past papers and more.
                   </p>
                 </div>
                 <div className="hidden items-center gap-2 text-xs text-white/35 md:flex">

@@ -84,7 +84,7 @@ for (const [url, { title, description, chapters }] of pages) {
   await mkdir(path.dirname(file), { recursive: true });
   await writeFile(file, html);
 }
-await writeFile('dist/index.html', replaceRoot(template, rootContent('Simple Road Ethiopian Matric Exam Preparation', 'Study notes, quizzes and matric past papers for Ethiopian students in Grades 9–12.', '/')));
+await writeFile('dist/index.html', replaceRoot(template, rootContent('Online Exam Room and Ethiopian Study Resources', 'Create or join an online exam room, practise with classmates and explore Grade 9–12 study notes, quizzes and matric past papers.', '/')));
 // Serve private and interactive routes with noindex in the initial HTML as well.
 const noindexHtml = replaceRoot(template
   .replace(/<title>[\s\S]*?<\/title>/, '<title>Simple Road</title>')

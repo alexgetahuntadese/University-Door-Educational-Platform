@@ -65,7 +65,7 @@ const applyMetadata = (title: string, description: string, pathname: string) => 
 };
 
 const routeTitles: Record<string, string> = {
-  '/': 'Ethiopian Matric Exam Prep, Notes & Past Papers',
+  '/': 'Online Exam Room & Ethiopian Study Resources',
   '/grades': 'Grade 9–12 Lessons and Quizzes',
   '/notes': 'Study Notes by Grade',
   '/matric': 'Ethiopian Matric Past Papers',

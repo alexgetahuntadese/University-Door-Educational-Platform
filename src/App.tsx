@@ -12,6 +12,7 @@ import AuthProvider from "@/contexts/AuthContextSupabase";
 import RequireAuth from "@/components/auth/RequireAuth";
 import { Suspense, lazy } from "react";
 import { Loader2 } from "lucide-react";
+import { Analytics } from "@vercel/analytics/react";
 
 // Lazy load components for code splitting
 const Index = lazy(() => import("./pages/Index"));
@@ -99,6 +100,7 @@ const App = () => (
             <NotificationPermissionRequest />
             <Toaster />
             <Sonner />
+            <Analytics />
             <BrowserRouter>
               <Routes>
                 <Route path="/" element={

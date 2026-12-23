@@ -101,191 +101,127 @@ const App = () => (
             <NotificationPermissionRequest />
             <Toaster />
             <Sonner />
-            <BrowserRouter>
+            <BrowserRouter future={{ v7_startTransition: true }}>
               <RouteMetadata />
               <Analytics />
+              <Suspense fallback={<PageLoader />}>
               <Routes>
                 <Route path="/" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <Index />
-                  </Suspense>
+                  <Index />
                 } />
                 <Route path="/grades" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <GradesPage />
-                  </Suspense>
+                  <GradesPage />
                 } />
                 <Route path="/grade/:grade" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <GradeSelection />
-                  </Suspense>
+                  <GradeSelection />
                 } />
                 <Route path="/grade/7/*" element={<Navigate to="/grades" replace />} />
                 <Route path="/grade/8/*" element={<Navigate to="/grades" replace />} />
                 <Route path="/grade/:grade/subjects" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <SubjectsPage />
-                  </Suspense>
+                  <SubjectsPage />
                 } />
                 <Route
                   path="/grade/:grade/subject/:subject"
                   element={<Navigate to="chapters" replace />}
                 />
                 <Route path="/grade/:grade/subject/:subject/chapters" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <ChaptersPage />
-                  </Suspense>
+                  <ChaptersPage />
                 } />
                 <Route path="/grade/:grade/subject/:subject/chapter/:chapterId/difficulty/:difficulty/quiz" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <QuizPage />
-                  </Suspense>
+                  <QuizPage />
                 } />
                 <Route path="/career-simulator" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <CareerSimulatorPage />
-                  </Suspense>
+                  <CareerSimulatorPage />
                 } />
                 <Route path="/performance" element={
                   <RequireAuth>
-                    <Suspense fallback={<PageLoader />}>
-                      <PerformancePage />
-                    </Suspense>
+                    <PerformancePage />
                   </RequireAuth>
                 } />
                 <Route path="/profile" element={
                   <RequireAuth>
-                    <Suspense fallback={<PageLoader />}>
-                      <ProfilePage />
-                    </Suspense>
+                    <ProfilePage />
                   </RequireAuth>
                 } />
                 <Route path="/matric" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <MatricExamPage />
-                  </Suspense>
+                  <MatricExamPage />
                 } />
                 <Route path="/exam-together" element={<Navigate to="/exam-room" replace />} />
                 <Route path="/exam-room" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <ExamRoomPage />
-                  </Suspense>
+                  <ExamRoomPage />
                 } />
                 <Route path="/exam-room/create" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <HostPage />
-                  </Suspense>
+                  <HostPage />
                 } />
                 <Route path="/exam-room/join" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <JoinPage />
-                  </Suspense>
+                  <JoinPage />
                 } />
                 <Route path="/session/:sessionCode" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <SessionPage />
-                  </Suspense>
+                  <SessionPage />
                 } />
                 <Route path="/matric/:year" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <MatricStreamPage />
-                  </Suspense>
+                  <MatricStreamPage />
                 } />
                 <Route path="/matric/:year/:stream" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <MatricYearPage />
-                  </Suspense>
+                  <MatricYearPage />
                 } />
                 <Route path="/matric/:year/:stream/:subject" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <MatricQuizPage />
-                  </Suspense>
+                  <MatricQuizPage />
                 } />
                 <Route path="/notes" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <NotesPage />
-                  </Suspense>
+                  <NotesPage />
                 } />
                 <Route path="/notes/:grade" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <NotesSubjectsPage />
-                  </Suspense>
+                  <NotesSubjectsPage />
                 } />
                 <Route path="/notes/:grade/:subject" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <NotesChaptersPage />
-                  </Suspense>
+                  <NotesChaptersPage />
                 } />
                 <Route path="/books" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <BooksPage />
-                  </Suspense>
+                  <BooksPage />
                 } />
                 <Route path="/books/:grade" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <BookSubjectsPage />
-                  </Suspense>
+                  <BookSubjectsPage />
                 } />
                 <Route path="/contact" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <ContactPage />
-                  </Suspense>
+                  <ContactPage />
                 } />
                 <Route path="/select-role" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <RoleSelectionPage />
-                  </Suspense>
+                  <RoleSelectionPage />
                 } />
                 <Route path="/login" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <LoginPage />
-                  </Suspense>
+                  <LoginPage />
                 } />
                 <Route path="/signup" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <SignUpPage />
-                  </Suspense>
+                  <SignUpPage />
                 } />
                 <Route path="/predicted-matric" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <PredictedMatricPage />
-                  </Suspense>
+                  <PredictedMatricPage />
                 } />
                 <Route path="/predicted-matric/:stream/:subject" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <PredictedMatricQuizPage />
-                  </Suspense>
+                  <PredictedMatricQuizPage />
                 } />
                 <Route path="/teachers" element={
                   <RequireAuth>
-                    <Suspense fallback={<PageLoader />}>
-                      <TeachersDashboard />
-                    </Suspense>
+                    <TeachersDashboard />
                   </RequireAuth>
                 } />
                 <Route path="/admin" element={
                   <RequireAuth>
-                    <Suspense fallback={<PageLoader />}>
-                      <AdminPage />
-                    </Suspense>
+                    <AdminPage />
                   </RequireAuth>
                 } />
                 <Route path="/ethiopian-matric-exam" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <EthiopianMatricExamPage />
-                  </Suspense>
+                  <EthiopianMatricExamPage />
                 } />
                 <Route path="/grade-12-euee-exam" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <Grade12EUEEPage />
-                  </Suspense>
+                  <Grade12EUEEPage />
                 } />
                 <Route path="/past-papers-ethiopia" element={
-                  <Suspense fallback={<PageLoader />}>
-                    <PastPapersEthiopiaPage />
-                  </Suspense>
+                  <PastPapersEthiopiaPage />
                 } />
               </Routes>
+              </Suspense>
             </BrowserRouter>
           </TooltipProvider>
         </AuthProvider>

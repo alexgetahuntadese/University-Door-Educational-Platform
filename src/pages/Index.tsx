@@ -96,7 +96,7 @@ const menuItems: MenuDef[] = [
 
 const PAGE_BG = "#10081f"; /* deep violet base — matches predicted tile */
 
-const fadeUp = { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 } };
+const fadeUp = { initial: false, animate: { opacity: 1, y: 0 } } as const;
 
 const Index = () => {
   usePageTitle("Online Exam Room & Ethiopian Study Resources", "Create or join an online exam room on Simple Road. Practise with classmates and explore Ethiopian Grade 9–12 quizzes, notes and matric past papers.");

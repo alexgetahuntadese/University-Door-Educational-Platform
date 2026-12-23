@@ -1,3 +1,4 @@
+import { usePageTitle } from "@/hooks/usePageTitle";
 import { useNavigate, useParams } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -49,6 +50,7 @@ const ChaptersPage = () => {
   const navigate = useNavigate();
   const { hasPremiumAccess: premiumAccess } = useAuth();
   const { grade, subject } = useParams();
+  usePageTitle(`Grade ${grade ?? ""} ${subject ?? ""} Chapters and Quizzes`, `Explore Ethiopian Grade ${grade ?? ""} ${subject ?? ""} chapters and practise with interactive quizzes.`);
   const decodedSubject = decodeURIComponent(subject || '');
   const isUnavailableGrade12QuizSubject =
     grade === '12' &&

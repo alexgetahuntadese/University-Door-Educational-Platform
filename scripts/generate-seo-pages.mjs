@@ -1,5 +1,6 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
+import { getSeoCatalog } from './seo-catalog.mjs';
 
 const origin = 'https://www.ethiomatric.com.et';
 const template = await readFile('dist/index.html', 'utf8');
@@ -17,6 +18,7 @@ const topPages = [
   ['grade-12-euee-exam', 'Grade 12 EUEE Exam Guide', 'Explore the Grade 12 Ethiopian University Entrance Examination structure, subjects and preparation advice.'],
   ['past-papers-ethiopia', 'Ethiopian Past Papers Guide', 'Find Ethiopian matric past papers by year, stream and subject.'],
 ];
+const catalog = await getSeoCatalog();
 const grades = [9, 10, 11, 12];
 const coreSubjects = ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'English', 'Geography', 'History', 'Economics'];
 const pages = new Map(topPages.map(([slug, title, description]) => [`/${slug}`, { title, description }]));
@@ -30,9 +32,17 @@ for (const grade of grades) {
     description: `Explore Ethiopian Grade ${grade} subjects, chapter quizzes and practice questions.`,
   });
   for (const subject of coreSubjects) {
+    const curriculum = catalog.get(grade)?.find((item) => item.name === subject);
+    if (!curriculum?.chapters.length) continue;
     pages.set(`/notes/${grade}/${subject}`, {
       title: `Grade ${grade} ${subject} Study Notes`,
-      description: `Review Ethiopian Grade ${grade} ${subject} chapter notes and key concepts for exam preparation.`,
+      description: `Review Ethiopian Grade ${grade} ${subject} study notes covering ${curriculum.chapters.length} chapters. ${curriculum.description}`,
+      chapters: curriculum.chapters,
+    });
+    pages.set(`/grade/${grade}/subject/${subject}/chapters`, {
+      title: `Grade ${grade} ${subject} Chapters and Quizzes`,
+      description: `Explore ${curriculum.chapters.length} Ethiopian Grade ${grade} ${subject} chapters and practise with interactive quizzes. ${curriculum.description}`,
+      chapters: curriculum.chapters,
     });
   }
 }
@@ -43,7 +53,8 @@ const relatedLinks = (url) => {
     return [
       link('/notes', 'Study notes by grade'),
       link(`/grade/${grade}/subjects`, `Grade ${grade} quizzes`),
-      ...coreSubjects.map((subject) => link(`/notes/${grade}/${subject}`, `Grade ${grade} ${subject} notes`)),
+      ...coreSubjects.filter((subject) => pages.has(`/notes/${grade}/${subject}`)).map((subject) => link(`/notes/${grade}/${subject}`, `Grade ${grade} ${subject} notes`)),
+      ...coreSubjects.filter((subject) => pages.has(`/grade/${grade}/subject/${subject}/chapters`)).map((subject) => link(`/grade/${grade}/subject/${subject}/chapters`, `Grade ${grade} ${subject} quizzes`)),
     ].join('');
   }
   return [
@@ -52,8 +63,8 @@ const relatedLinks = (url) => {
   ].join('');
 };
 const replaceRoot = (html, content) => html.replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root">${content}</div>`);
-const rootContent = (title, description, url) => `<main class="seo-preview"><div class="seo-preview__content"><a class="seo-preview__brand" href="/"><img src="/logo.svg" alt="" />Simple Road</a><h1>${escape(title)}</h1><p>${escape(description)}</p><nav aria-label="Study resources"><ul>${relatedLinks(url)}</ul></nav></div></main>`;
-for (const [url, { title, description }] of pages) {
+const rootContent = (title, description, url, chapters = []) => `<main class="seo-preview"><div class="seo-preview__content"><a class="seo-preview__brand" href="/"><img src="/logo.svg" alt="" />Simple Road</a><h1>${escape(title)}</h1><p>${escape(description)}</p>${chapters.length ? `<section class="seo-preview__chapters"><h2>Chapters in this subject</h2><ul>${chapters.map((chapter) => `<li>${escape(chapter)}</li>`).join('')}</ul></section>` : ''}<nav aria-label="Study resources"><ul>${relatedLinks(url)}</ul></nav></div></main>`;
+for (const [url, { title, description, chapters }] of pages) {
   const canonical = `${origin}${url}`;
   const fullTitle = `${title} | Simple Road`;
   let html = template.replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(fullTitle)}</title>`)
@@ -68,12 +79,20 @@ for (const [url, { title, description }] of pages) {
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
   const data = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url: canonical, isPartOf: { '@type': 'WebSite', name: 'Simple Road', url: `${origin}/` } }).replaceAll('<', '\\u003c');
   html = html.replace('</head>', `<script type="application/ld+json">${data}</script></head>`);
-  html = replaceRoot(html, rootContent(title, description, url));
+  html = replaceRoot(html, rootContent(title, description, url, chapters));
   const file = path.join('dist/seo-pages', `${url.slice(1)}.html`);
   await mkdir(path.dirname(file), { recursive: true });
   await writeFile(file, html);
 }
 await writeFile('dist/index.html', replaceRoot(template, rootContent('Simple Road Ethiopian Matric Exam Preparation', 'Study notes, quizzes and matric past papers for Ethiopian students in Grades 9–12.', '/')));
+// Serve private and interactive routes with noindex in the initial HTML as well.
+const noindexHtml = replaceRoot(template
+  .replace(/<title>[\s\S]*?<\/title>/, '<title>Simple Road</title>')
+  .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, nofollow" />')
+  .replace(/<link rel="canonical"[^>]*>/, '')
+  .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, ''),
+  '<main class="seo-preview"><div class="seo-preview__content"><p>Loading Simple Road…</p></div></main>');
+await writeFile('dist/noindex.html', noindexHtml);
 const urls = ['/', ...pages.keys()];
 await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((url) => `  <url><loc>${escape(origin + url)}</loc></url>`).join('\n')}\n</urlset>\n`);
 const redirects = [...pages.keys()].map((url) => `${url} /seo-pages${url}.html 200`).join('\n');

@@ -12,6 +12,14 @@
       "dest": "/seo-pages/$1.html"
     },
     {
+      "src": "/(grade/(9|10|11|12)/subject/(Mathematics|Physics|Chemistry|Biology|English|Geography|History|Economics)/chapters)/?",
+      "dest": "/seo-pages/$1.html"
+    },
+    {
+      "src": "/(login|signup|select-role|profile|performance|teachers|admin|session/[^/]+|exam-room/(create|join)|grade/[^/]+/subject/[^/]+/chapter/[^/]+/difficulty/[^/]+/quiz|matric/[^/]+/[^/]+/[^/]+|predicted-matric/[^/]+/[^/]+)/?",
+      "dest": "/noindex.html"
+    },
+    {
       "src": "/.*",
       "dest": "/index.html"
     }

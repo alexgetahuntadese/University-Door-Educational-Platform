@@ -1,3 +1,4 @@
+import { RouteMetadata } from "@/hooks/usePageTitle";
 import { Analytics } from "@vercel/analytics/react";
 
 import { Toaster } from "@/components/ui/toaster";
@@ -101,6 +102,7 @@ const App = () => (
             <Toaster />
             <Sonner />
             <BrowserRouter>
+              <RouteMetadata />
               <Analytics />
               <Routes>
                 <Route path="/" element={

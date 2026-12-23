@@ -325,3 +325,74 @@
 /* Reserve space for the fixed navigation in every room state. */
 .session-with-nav { padding-top: 4rem; background: #10081f; }
 .session-with-nav > div:last-child { min-height: calc(100vh - 4rem); }
+
+/* Landing sky and ocean */
+.landing-seascape {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.landing-seascape__sky {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 76% 68%, rgba(85, 133, 255, .17), transparent 48%);
+  animation: seascape-sky 18s ease-in-out infinite alternate;
+}
+.landing-seascape__star {
+  position: absolute;
+  border-radius: 50%;
+  background: #e4eaff;
+  box-shadow: 0 0 7px rgba(194, 208, 255, .7);
+  animation: seascape-twinkle 4s ease-in-out infinite alternate;
+}
+.landing-seascape__meteor {
+  position: absolute;
+  top: 14%;
+  left: 64%;
+  width: 100px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #dbeafe);
+  transform: rotate(-30deg);
+  opacity: 0;
+  animation: seascape-meteor 9s linear infinite;
+}
+.landing-seascape__horizon {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 30%;
+  background: radial-gradient(ellipse at 72% 64%, rgba(119, 142, 255, .24), transparent 55%);
+}
+.landing-seascape__waves {
+  position: absolute;
+  bottom: -1px;
+  width: 100%;
+  height: clamp(100px, 22vh, 260px);
+}
+.landing-seascape__wave { animation: seascape-wave 15s linear infinite alternate; }
+.landing-seascape__wave--middle { animation-duration: 11s; animation-direction: alternate-reverse; }
+.landing-seascape__wave--front { animation-duration: 8s; }
+@keyframes seascape-twinkle {
+  from { opacity: .22; transform: scale(.8); }
+  to { opacity: .9; transform: scale(1.15); }
+}
+@keyframes seascape-sky {
+  from { opacity: .55; transform: translateX(-2%); }
+  to { opacity: 1; transform: translateX(2%); }
+}
+@keyframes seascape-meteor {
+  0%, 72% { opacity: 0; transform: translate(0, 0) rotate(-30deg); }
+  75% { opacity: .85; }
+  86%, 100% { opacity: 0; transform: translate(-220px, 125px) rotate(-30deg); }
+}
+@keyframes seascape-wave {
+  from { transform: translateX(-3%); }
+  to { transform: translateX(3%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-seascape *, .landing-seascape__wave { animation: none; }
+  .landing-seascape__star { opacity: .65; }
+}

@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { customerContacts } from "@/lib/contactsData";
-import StarField from "@/components/StarField";
+import LandingSeascape from "@/components/LandingSeascape";
 import ExamRoomPreview from "@/components/ExamRoomPreview";
 import { useAuth } from "@/hooks/useAuth";
 import { usePageTitle } from "@/hooks/usePageTitle";
@@ -152,7 +152,6 @@ const Index = () => {
       className="relative min-h-screen text-white"
       style={{ backgroundColor: PAGE_BG }}
     >
-      <StarField />
       {/* Atmosphere */}
       <div className="pointer-events-none fixed inset-0">
         <div className="absolute inset-0 bg-gradient-to-b from-violet-950/80 via-[#10081f] to-indigo-950" />
@@ -172,6 +171,7 @@ const Index = () => {
         />
       </div>
 
+      <LandingSeascape />
       <div className="relative z-10">
         {/* Top chrome */}
         <motion.header

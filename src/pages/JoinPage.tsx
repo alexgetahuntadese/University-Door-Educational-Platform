@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { ArrowLeft, LogIn } from "lucide-react";
-import { joinSession } from "@/lib/sessionUtils";
+import { joinSession, sharedRoomsUnavailable, sharedRoomsMessage } from "@/lib/sessionUtils";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/i18n/LanguageContext";
 import TopBar from "@/components/TopBar";
@@ -89,6 +89,7 @@ const JoinPage = () => {
             </CardDescription>
           </CardHeader>
           <CardContent>
+            {sharedRoomsUnavailable && <p role="status" className="mb-4 rounded-lg bg-amber-400/10 p-3 text-sm text-amber-100">{sharedRoomsMessage}</p>}
             <form onSubmit={handleJoinSession} className="space-y-4">
             <div>
               <label className="text-sm text-white/80 mb-2 block">{t('join.sessionCode')}</label>

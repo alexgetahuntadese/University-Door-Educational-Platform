@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ArrowLeft, Users } from "lucide-react";
-import { createSession } from "@/lib/sessionUtils";
+import { createSession, sharedRoomsUnavailable, sharedRoomsMessage } from "@/lib/sessionUtils";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { getAvailableQuizSubjects, getQuestionsForQuiz } from "@/lib/quizUtils";
@@ -101,6 +101,7 @@ const HostPage = () => {
             </CardDescription>
           </CardHeader>
           <CardContent>
+            {sharedRoomsUnavailable && <p role="status" className="mb-4 rounded-lg bg-amber-400/10 p-3 text-sm text-amber-100">{sharedRoomsMessage}</p>}
             <form onSubmit={handleCreateSession} className="space-y-4">
             <div>
               <label className="text-sm text-white/80 mb-2 block">{t('host.yourName')}</label>
@@ -178,7 +179,7 @@ const HostPage = () => {
 
             <Button
               type="submit"
-              disabled={isCreating || !hostName.trim() || !subject || questionCount === 0}
+              disabled={sharedRoomsUnavailable || isCreating || !hostName.trim() || !subject || questionCount === 0}
               className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-semibold py-3"
             >
               {isCreating ? t('host.creating') : t('host.createSession')}

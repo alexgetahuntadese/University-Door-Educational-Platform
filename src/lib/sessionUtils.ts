@@ -44,6 +44,9 @@ const ANSWERS_KEY = "session_answers";
 const cloudflareRoomsUrl = import.meta.env.VITE_CLOUDFLARE_ROOMS_URL?.trim().replace(/\/$/, "");
 
 export const isCloudflareRoomsConfigured = Boolean(cloudflareRoomsUrl);
+export const sharedRoomsUnavailable = import.meta.env.PROD && !isCloudflareRoomsConfigured;
+export const sharedRoomsMessage = "Shared exam rooms are temporarily unavailable. Please try again later.";
+
 
 export const generateSessionCode = (): string => {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -92,6 +95,7 @@ export const createSession = async (
   difficulty: string,
   durationMinutes = 15,
 ) => {
+  if (sharedRoomsUnavailable) throw new Error(sharedRoomsMessage);
   if (isCloudflareRoomsConfigured) {
     for (let attempt = 0; attempt < 5; attempt += 1) {
       const sessionCode = generateSessionCode();
@@ -138,6 +142,7 @@ export const createSession = async (
 };
 
 export const joinSession = async (sessionCode: string, playerName: string) => {
+  if (sharedRoomsUnavailable) throw new Error(sharedRoomsMessage);
   const normalizedCode = sessionCode.trim().toUpperCase();
   if (isCloudflareRoomsConfigured) {
     return roomRequest<{ session: Session; participant: Participant }>(`/${normalizedCode}/join`, {
@@ -175,6 +180,7 @@ export const getSessionParticipants = async (sessionCode: string): Promise<Parti
 };
 
 export const getSessionRoomState = async (sessionCode: string): Promise<{ session: Session | null; participants: Participant[] }> => {
+  if (sharedRoomsUnavailable) throw new Error(sharedRoomsMessage);
   if (isCloudflareRoomsConfigured) {
     return roomRequest<{ session: Session | null; participants: Participant[] }>(`/${sessionCode.trim().toUpperCase()}`);
   }

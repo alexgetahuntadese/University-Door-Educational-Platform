@@ -5,7 +5,7 @@ import ExamRoomPreview from "@/components/ExamRoomPreview";
 import TopBar from "@/components/TopBar";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { usePageTitle } from "@/hooks/usePageTitle";
-import { isCloudflareRoomsConfigured } from "@/lib/sessionUtils";
+import { isCloudflareRoomsConfigured, sharedRoomsUnavailable, sharedRoomsMessage } from "@/lib/sessionUtils";
 
 const ExamRoomPage = () => {
   usePageTitle("Timed Online Exam Room", "Create or join a live Ethiopian curriculum practice exam with a room code.");
@@ -61,7 +61,7 @@ const ExamRoomPage = () => {
         <div className="mt-8 max-w-xl"><ExamRoomPreview /></div>
         {!isCloudflareRoomsConfigured && (
           <p role="status" className="mt-6 rounded-xl border border-white/15 bg-white/5 p-4 text-sm text-white/75">
-            Shared rooms are currently unavailable in this environment. Rooms created here are limited to this browser.
+            {sharedRoomsUnavailable ? sharedRoomsMessage : "Rooms created in this development environment are limited to this browser."}
           </p>
         )}
       </main>

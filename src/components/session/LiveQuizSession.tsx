@@ -43,9 +43,9 @@ const LiveQuizSession = ({ question, onAnswer, hasAnswered, pending = false }: L
   };
 
   return (
-    <Card className="bg-white/10 backdrop-blur-md border-white/20">
+    <Card className="min-w-0 bg-white/10 backdrop-blur-md border-white/20">
       <CardHeader>
-        <CardTitle className="text-xl text-white leading-relaxed">
+        <CardTitle className="whitespace-normal break-words [overflow-wrap:anywhere] text-xl text-white leading-relaxed">
           {question.question}
         </CardTitle>
       </CardHeader>
@@ -56,17 +56,17 @@ const LiveQuizSession = ({ question, onAnswer, hasAnswered, pending = false }: L
             onClick={() => handleSelect(option)}
             disabled={hasAnswered || pending}
             variant="outline"
-            className={`w-full justify-start text-left p-4 h-auto ${getOptionStyle(option)}`}
+            className={`h-auto w-full min-w-0 justify-start whitespace-normal p-4 text-left ${getOptionStyle(option)}`}
           >
-            <span className="mr-3 w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-sm">
+            <span className="mr-3 h-6 w-6 shrink-0 rounded-full bg-white/20 flex items-center justify-center text-sm">
               {String.fromCharCode(65 + index)}
             </span>
-            <span className="flex-1">{option}</span>
+            <span className="min-w-0 flex-1 whitespace-normal break-words [overflow-wrap:anywhere] leading-relaxed">{option}</span>
             {hasAnswered && option === question.correctAnswer && (
-              <Check className="h-5 w-5 text-green-400" />
+              <Check className="h-5 w-5 shrink-0 text-green-400" />
             )}
             {hasAnswered && option === selectedAnswer && option !== question.correctAnswer && (
-              <X className="h-5 w-5 text-red-400" />
+              <X className="h-5 w-5 shrink-0 text-red-400" />
             )}
           </Button>
         ))}

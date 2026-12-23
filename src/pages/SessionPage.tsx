@@ -354,7 +354,7 @@ const SessionPage = () => {
           {roomError && <p role="status" className="mb-4 rounded-lg border border-amber-300/20 bg-amber-950/30 px-3 py-2 text-sm text-amber-100">Room update issue: {roomError}</p>}
 
           <div className="grid md:grid-cols-3 gap-4">
-            <div className="md:col-span-2">
+            <div className="min-w-0 md:col-span-2">
               {currentQuestion && (
                 <LiveQuizSession
                   key={session.current_question_index}

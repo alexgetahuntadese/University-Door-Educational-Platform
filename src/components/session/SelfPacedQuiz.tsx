@@ -47,7 +47,7 @@ const SelfPacedQuiz = ({ sessionCode, participant, participants, questions, onRe
           <>
             <p className="mb-4 text-white">Question {index + 1} / {questions.length}</p>
             <div className="grid gap-4 md:grid-cols-3">
-              <div className="md:col-span-2">
+              <div className="min-w-0 md:col-span-2">
                 <LiveQuizSession key={index} question={question} onAnswer={answer} hasAnswered={answered} pending={pending} />
                 {answered && (
                   <Button

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import ExamCountdown from "@/components/session/ExamCountdown";
 import LiveQuizSession from "@/components/session/LiveQuizSession";
 import SessionLeaderboard from "@/components/session/SessionLeaderboard";
 import { submitAnswer, type Participant } from "@/lib/sessionUtils";
@@ -9,13 +10,14 @@ type Question = { question: string; options: string[]; correctAnswer: string };
 
 interface SelfPacedQuizProps {
   sessionCode: string;
+  endsAt?: string;
   participant: Participant;
   participants: Participant[];
   questions: Question[];
   onRefresh: () => Promise<void>;
 }
 
-const SelfPacedQuiz = ({ sessionCode, participant, participants, questions, onRefresh }: SelfPacedQuizProps) => {
+const SelfPacedQuiz = ({ sessionCode, endsAt, participant, participants, questions, onRefresh }: SelfPacedQuizProps) => {
   const { toast } = useToast();
   const [index, setIndex] = useState(() => participant.question_index ?? 0);
   const [answered, setAnswered] = useState(false);
@@ -43,6 +45,7 @@ const SelfPacedQuiz = ({ sessionCode, participant, participants, questions, onRe
   return (
     <div className="relative min-h-screen bg-gradient-to-br from-purple-950 via-violet-900 to-purple-950 p-4">
       <div className="mx-auto max-w-4xl">
+        <ExamCountdown endsAt={endsAt} />
         {question ? (
           <>
             <p className="mb-4 text-white">Question {index + 1} / {questions.length}</p>

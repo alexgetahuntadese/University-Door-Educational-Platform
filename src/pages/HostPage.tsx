@@ -21,6 +21,7 @@ const HostPage = () => {
   const [grade, setGrade] = useState("12");
   const [subject, setSubject] = useState("");
   const [difficulty, setDifficulty] = useState("all");
+  const [duration, setDuration] = useState("15");
   const [isCreating, setIsCreating] = useState(false);
 
   const grades = ["10", "11", "12"];
@@ -56,7 +57,8 @@ const HostPage = () => {
         grade,
         subject,
         "all",
-        difficulty
+        difficulty,
+        Number(duration)
       );
       
       sessionStorage.setItem('participantId', participant.id);
@@ -152,6 +154,22 @@ const HostPage = () => {
                   ))}
                 </SelectContent>
               </Select>
+            </div>
+
+            <div>
+              <label htmlFor="exam-duration" className="mb-2 block text-sm text-white/80">Exam duration</label>
+              <Select value={duration} onValueChange={setDuration}>
+                <SelectTrigger id="exam-duration" className="bg-white/10 border-white/20 text-white">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {[5, 10, 15, 20, 30, 45, 60, 90, 120].map((minutes) => (
+                    <SelectItem key={minutes} value={String(minutes)}>{minutes} minutes</SelectItem>
+                  ))}
+                  <SelectItem value="0">No time limit</SelectItem>
+                </SelectContent>
+              </Select>
+              <p className="mt-1 text-xs text-white/60">The timer starts when the host starts the exam.</p>
             </div>
 
             <p className="text-sm text-white/55">

@@ -15,6 +15,7 @@ import {
 } from "@/lib/sessionUtils";
 import { getQuestionsForQuiz } from "@/lib/quizUtils";
 import LiveQuizSession from "@/components/session/LiveQuizSession";
+import ExamCountdown from "@/components/session/ExamCountdown";
 import SelfPacedQuiz from "@/components/session/SelfPacedQuiz";
 import SessionLeaderboard from "@/components/session/SessionLeaderboard";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -32,6 +33,8 @@ interface Session {
   difficulty: string;
   current_question_index: number;
   self_paced?: boolean;
+  duration_minutes?: number;
+  exam_ends_at?: string;
 }
 
 interface Participant {
@@ -312,6 +315,7 @@ const SessionPageContent = () => {
       <SelfPacedQuiz
         key={session.id + participant.id}
         sessionCode={session.session_code}
+        endsAt={session.exam_ends_at}
         participant={participant}
         participants={participants}
         questions={questions}
@@ -343,6 +347,7 @@ const SessionPageContent = () => {
       <div className="min-h-screen bg-gradient-to-br from-purple-950 via-violet-900 to-purple-950 p-4 overflow-hidden relative">
         <StarField starCount={30} shootingCount={2} />
         <div className="max-w-4xl mx-auto">
+          <ExamCountdown endsAt={session.exam_ends_at} />
           <div className="flex justify-between items-center mb-4">
             <div className="text-white">
               {t('quiz.question')} {session.current_question_index + 1} / {questions.length}
@@ -403,6 +408,11 @@ const SessionPageContent = () => {
           {t('common.leaveSession')}
         </Button>
 
+        {session.status === 'waiting' && (
+          <p className="mb-4 text-center text-sm text-amber-200">
+            Exam duration · {session.duration_minutes ? `${session.duration_minutes} minutes` : "No time limit"}
+          </p>
+        )}
         <Card className="bg-white/10 backdrop-blur-md border-white/20 mb-4">
           <CardHeader className="text-center">
             <CardTitle className="text-xl text-white">{t('session.sessionCode')}</CardTitle>

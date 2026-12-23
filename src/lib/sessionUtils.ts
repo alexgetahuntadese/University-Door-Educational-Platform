@@ -13,6 +13,8 @@ export interface Session {
   difficulty: string;
   current_question_index: number;
   self_paced?: boolean;
+  duration_minutes?: number;
+  exam_ends_at?: string;
   created_at: string;
 }
 
@@ -88,6 +90,7 @@ export const createSession = async (
   subject: string,
   chapterId: string,
   difficulty: string,
+  durationMinutes = 15,
 ) => {
   if (isCloudflareRoomsConfigured) {
     for (let attempt = 0; attempt < 5; attempt += 1) {
@@ -100,7 +103,7 @@ export const createSession = async (
       try {
         return await roomRequest<{ session: Session; participant: Participant }>("", {
           method: "POST",
-          body: JSON.stringify({ hostName, grade, subject, chapterId, difficulty, sessionCode, answerKeys, selfPaced: true }),
+          body: JSON.stringify({ hostName, grade, subject, chapterId, difficulty, sessionCode, answerKeys, selfPaced: true, durationMinutes }),
         });
       } catch (error) {
         if ((error as Error & { status?: number }).status !== 409) throw error;
@@ -122,6 +125,7 @@ export const createSession = async (
     difficulty,
     current_question_index: 0,
     self_paced: true,
+    duration_minutes: durationMinutes,
     created_at: createdAt,
   };
   const participant: Participant = {
@@ -175,7 +179,12 @@ export const getSessionRoomState = async (sessionCode: string): Promise<{ sessio
     return roomRequest<{ session: Session | null; participants: Participant[] }>(`/${sessionCode.trim().toUpperCase()}`);
   }
 
-  const session = getLocalSessions().find((item) => item.session_code === sessionCode.toUpperCase()) ?? null;
+  const sessions = getLocalSessions();
+  const session = sessions.find((item) => item.session_code === sessionCode.toUpperCase()) ?? null;
+  if (session?.status === "in_progress" && session.exam_ends_at && Date.now() >= Date.parse(session.exam_ends_at)) {
+    session.status = "completed";
+    saveLocalSessions(sessions);
+  }
   const participants = session
     ? getLocalParticipants().filter((participant) => participant.session_id === session.id).sort((a, b) => b.score - a.score)
     : [];
@@ -192,7 +201,12 @@ export const startSession = async (sessionCode: string, participantId: string) =
   if (isCloudflareRoomsConfigured) return updateSession(sessionCode, "start", participantId);
   const sessions = getLocalSessions();
   const session = sessions.find((item) => item.session_code === sessionCode.toUpperCase());
-  if (session) { session.status = "in_progress"; session.current_question_index = 0; saveLocalSessions(sessions); }
+  if (session) {
+    session.status = "in_progress";
+    session.current_question_index = 0;
+    if (session.duration_minutes) session.exam_ends_at = new Date(Date.now() + session.duration_minutes * 60_000).toISOString();
+    saveLocalSessions(sessions);
+  }
 };
 
 export const nextQuestion = async (sessionCode: string, participantId: string, currentIndex: number) => {
@@ -225,6 +239,9 @@ export const submitAnswer = async (
 
   const session = getLocalSessions().find((item) => item.session_code === sessionCode.toUpperCase());
   if (!session) return;
+  if (session.status !== "in_progress" || (session.exam_ends_at && Date.now() >= Date.parse(session.exam_ends_at))) {
+    throw new Error("The exam time has ended.");
+  }
   const answers = getLocalAnswers();
   if (answers.some((answer) => answer.participant_id === participantId && answer.question_index === questionIndex)) return;
   answers.push({

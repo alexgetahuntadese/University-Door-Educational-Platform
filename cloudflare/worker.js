@@ -55,6 +55,7 @@ export default {
           difficulty: String(input.difficulty ?? "all").toLowerCase(),
           current_question_index: 0,
           self_paced: input.selfPaced === true,
+          duration_minutes: input.durationMinutes ?? 0,
           created_at: createdAt,
         };
         const participant = {
@@ -105,6 +106,11 @@ export class RoomDurableObject {
       await this.state.storage.put("room", room);
       await this.state.storage.setAlarm(room.expiresAt);
     }
+    if (room?.session.status === "in_progress" && room.session.exam_ends_at &&
+        Date.now() >= Date.parse(room.session.exam_ends_at)) {
+      room.session.status = "completed";
+      await this.state.storage.put("room", room);
+    }
     const input = request.method === "POST" ? await request.json().catch(() => null) : null;
 
     if (path === "/create" && request.method === "POST") {
@@ -146,6 +152,9 @@ export class RoomDurableObject {
         if (room.session.status !== "waiting") return json({ error: "This exam has already started." }, 409);
         room.session.status = "in_progress";
         room.session.current_question_index = 0;
+        if (room.session.duration_minutes) {
+          room.session.exam_ends_at = new Date(Date.now() + room.session.duration_minutes * 60_000).toISOString();
+        }
       } else if (path === "/next") {
         if (room.session.status !== "in_progress") return json({ error: "This exam is not in progress." }, 409);
         if (Number(input.currentIndex) !== room.session.current_question_index) return json({ error: "The question has already changed." }, 409);
@@ -234,6 +243,7 @@ function validRoomSetup(input) {
   );
   return Boolean(
     input &&
+      (input.durationMinutes === undefined || [0, 5, 10, 15, 20, 30, 45, 60, 90, 120].includes(input.durationMinutes)) &&
       validName(input.hostName) &&
       ["10", "11", "12"].includes(String(input.grade)) &&
       typeof input.subject === "string" &&

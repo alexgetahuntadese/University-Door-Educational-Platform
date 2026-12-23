@@ -8,7 +8,6 @@ import { useToast } from "@/hooks/use-toast";
 import {
   getSessionRoomState,
   startSession,
-  endSession,
   nextQuestion,
   submitAnswer
 } from "@/lib/sessionUtils";
@@ -62,6 +61,12 @@ const SessionPageContent = () => {
   const [participants, setParticipants] = useState<Participant[]>([]);
   const [participantId] = useState<string | null>(() => sessionStorage.getItem('participantId'));
   const [hasAnswered, setHasAnswered] = useState(false);
+  const finishKey = `exam-finished:${sessionCode ?? ""}:${participantId ?? ""}`;
+  const [finishedMyExam, setFinishedMyExam] = useState(() => sessionStorage.getItem(finishKey) === "true");
+  const finishMyExam = () => {
+    sessionStorage.setItem(finishKey, "true");
+    setFinishedMyExam(true);
+  };
   const [isLoadingRoom, setIsLoadingRoom] = useState(true);
   const [roomError, setRoomError] = useState<string | null>(null);
   const [isActionPending, setIsActionPending] = useState(false);
@@ -167,22 +172,6 @@ const SessionPageContent = () => {
       const message = error instanceof Error ? error.message : "Could not advance to the next question.";
       setRoomError(message);
       toast({ title: "Could not advance exam", description: message, variant: "destructive" });
-    } finally {
-      setIsActionPending(false);
-    }
-  };
-
-  const handleEndSession = async () => {
-    if (!session || !participantId || isActionPending) return;
-    setIsActionPending(true);
-    setRoomError(null);
-    try {
-      await endSession(session.session_code, participantId, questions.length);
-      await refreshData();
-    } catch (error) {
-      const message = error instanceof Error ? error.message : "Could not end this exam.";
-      setRoomError(message);
-      toast({ title: "Could not end exam", description: message, variant: "destructive" });
     } finally {
       setIsActionPending(false);
     }
@@ -303,6 +292,18 @@ const SessionPageContent = () => {
     );
   }
 
+  if (session.status === "in_progress" && !session.self_paced && finishedMyExam) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-purple-950 via-violet-900 to-purple-950 p-4">
+        <div className="mx-auto max-w-2xl">
+          <h1 className="mb-3 text-2xl font-bold text-white">Your exam is finished</h1>
+          <p className="mb-5 text-white/80">Other participants can finish their exams independently.</p>
+          <SessionLeaderboard participants={participants} />
+        </div>
+      </div>
+    );
+  }
+
   if (session.status === 'in_progress' && session.self_paced && questions.length > 0) {
     const participant = participants.find((item) => item.id === participantId);
     if (participant) return (
@@ -362,19 +363,18 @@ const SessionPageContent = () => {
                 />
               )}
 
-              {isHost && (
-                <div className="mt-4 flex gap-2">
-                  {!isLastQuestion ? (
-                    <Button onClick={handleNextQuestion} disabled={isActionPending} className="flex-1 bg-blue-500 hover:bg-blue-600">
-                      {t('session.nextQuestion')}
-                    </Button>
-                  ) : (
-                    <Button onClick={handleEndSession} disabled={isActionPending} className="flex-1 bg-green-500 hover:bg-green-600">
-                      Finish my exam
-                    </Button>
-                  )}
-                </div>
-              )}
+              <div className="mt-4 flex gap-2">
+                {isHost && !isLastQuestion && (
+                  <Button onClick={handleNextQuestion} disabled={isActionPending} className="flex-1 bg-blue-500 hover:bg-blue-600">
+                    {t('session.nextQuestion')}
+                  </Button>
+                )}
+                {isLastQuestion && (
+                  <Button onClick={finishMyExam} className="flex-1 bg-green-500 hover:bg-green-600">
+                    Finish my exam
+                  </Button>
+                )}
+              </div>
             </div>
 
             <div>

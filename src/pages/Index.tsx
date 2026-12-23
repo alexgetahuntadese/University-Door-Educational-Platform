@@ -66,7 +66,7 @@ const menuItems: MenuDef[] = [
   },
   {
     title: "Timed Online Exam Room",
-    route: "/exam-together",
+    route: "/exam-room",
     description: "Build exam readiness with timed practice sessions in the online Exam Room.",
     icon: DoorOpen,
     gridClass: "lg:col-span-2 min-h-[200px]",

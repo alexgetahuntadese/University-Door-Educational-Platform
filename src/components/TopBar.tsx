@@ -33,7 +33,7 @@ const TopBar = () => {
     { path: '/matric', icon: FileText, label: 'Matric' },
     { path: '/predicted-matric', icon: Target, label: 'Predicted' },
     { path: '/notes', icon: BookOpen, label: 'Notes' },
-    { path: "/exam-together", icon: DoorOpen, label: 'Exam Together' },
+    { path: "/exam-room", icon: DoorOpen, label: 'Exam Room' },
     { path: '/books', icon: Download, label: 'Books' },
     { path: '/career-simulator', icon: Briefcase, label: 'Career' },
     { path: '/contact', icon: Phone, label: 'Contact' },

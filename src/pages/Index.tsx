@@ -244,7 +244,7 @@ const Index = () => {
                 </div>
 
                 {/* Role Selection Cards */}
-                <div className="mt-12 grid md:grid-cols-2 gap-6">
+                <div className="mt-12 grid gap-6">
                   <Link
                     to="/grades"
                     className="group relative overflow-hidden rounded-2xl border border-cyan-500/35 bg-gradient-to-br from-cyan-500/20 via-slate-950/80 to-slate-950 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/55 hover:shadow-cyan-500/15"
@@ -267,27 +267,7 @@ const Index = () => {
                     </div>
                   </Link>
 
-                  <Link
-                    to="/login"
-                    className="group relative overflow-hidden rounded-2xl border border-violet-500/35 bg-gradient-to-br from-violet-500/20 via-slate-950/80 to-slate-950 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet-400/55 hover:shadow-violet-500/15"
-                  >
-                    <div className="pointer-events-none absolute -right-6 top-0 h-32 w-32 rounded-full blur-2xl bg-violet-500/30 transition-opacity group-hover:opacity-100" />
-                    <div className="relative flex h-full flex-col">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-violet-300/30 bg-violet-950/80 text-violet-100 shadow-inner">
-                        <Users className="h-6 w-6" aria-hidden />
-                      </div>
-                      <div className="mt-4">
-                        <h3 className="text-xl font-semibold text-white">Teacher</h3>
-                        <p className="mt-2 text-sm text-white/50">
-                          Manage students, create accounts, and monitor progress
-                        </p>
-                      </div>
-                      <div className="mt-4 flex items-center gap-2 text-violet-300/70">
-                        <span className="text-sm font-medium">Enter as Teacher</span>
-                        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                      </div>
-                    </div>
-                  </Link>
+
                 </div>
               </motion.div>
 

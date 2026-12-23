@@ -1,4 +1,3 @@
-import { EXAM_TOGETHER_URL } from "@/lib/examTogetherUrl";
 import { DoorOpen } from "lucide-react";
 import { useState, useMemo, memo } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -34,7 +33,7 @@ const TopBar = () => {
     { path: '/matric', icon: FileText, label: 'Matric' },
     { path: '/predicted-matric', icon: Target, label: 'Predicted' },
     { path: '/notes', icon: BookOpen, label: 'Notes' },
-    { path: EXAM_TOGETHER_URL, icon: DoorOpen, label: 'Exam Together' },
+    { path: "/exam-together", icon: DoorOpen, label: 'Exam Together' },
     { path: '/books', icon: Download, label: 'Books' },
     { path: '/career-simulator', icon: Briefcase, label: 'Career' },
     { path: '/contact', icon: Phone, label: 'Contact' },
@@ -45,14 +44,6 @@ const TopBar = () => {
   const mobileAccountItems = useMemo(() => [
     ...(isAuthenticated ? [{ path: '/profile', icon: User, label: 'Profile' }] : []),
   ], [isAuthenticated]);
-
-  const navigateToItem = (path: string) => {
-    if (path === EXAM_TOGETHER_URL) {
-      window.location.assign(path);
-    } else {
-      navigate(path);
-    }
-  };
 
   const handleSignOut = async () => {
     await signOut();
@@ -95,7 +86,7 @@ const TopBar = () => {
                       variant={isActive(item.path) ? 'secondary' : 'ghost'}
                       size="sm"
                       onClick={() => {
-                        navigateToItem(item.path);
+                        navigate(item.path);
                         setIsOpen(false);
                       }}
                       className={`justify-start h-12 text-base ${
@@ -114,7 +105,7 @@ const TopBar = () => {
                       variant={isActive(item.path) ? 'secondary' : 'ghost'}
                       size="sm"
                       onClick={() => {
-                        navigateToItem(item.path);
+                        navigate(item.path);
                         setIsOpen(false);
                       }}
                       className={`justify-start h-12 text-base ${
@@ -160,7 +151,7 @@ const TopBar = () => {
               key={item.path}
               variant={isActive(item.path) ? 'secondary' : 'ghost'}
               size="sm"
-              onClick={() => navigateToItem(item.path)}
+              onClick={() => navigate(item.path)}
               className={`shrink-0 px-2.5 ${
                 isActive(item.path)
                   ? 'bg-white/20 text-white'

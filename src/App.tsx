@@ -41,7 +41,7 @@ const PredictedMatricPage = lazy(() => import("./pages/PredictedMatricPage"));
 const PredictedMatricQuizPage = lazy(() => import("./pages/PredictedMatricQuizPage"));
 const TeachersDashboard = lazy(() => import("./pages/TeachersDashboard"));
 const AdminPage = lazy(() => import("./pages/AdminPage"));
-const ExamRoomPage = lazy(() => import("./pages/ExamRoomPage"));
+const ExamTogether = lazy(() => import("./pages/ExamTogether"));
 const HostPage = lazy(() => import("./pages/HostPage"));
 const JoinPage = lazy(() => import("./pages/JoinPage"));
 const SessionPage = lazy(() => import("./pages/SessionPage"));
@@ -163,9 +163,14 @@ const App = () => (
                     <MatricExamPage />
                   </Suspense>
                 } />
+                <Route path="/exam-together" element={
+                  <Suspense fallback={<PageLoader />}>
+                    <ExamTogether />
+                  </Suspense>
+                } />
                 <Route path="/exam-room" element={
                   <Suspense fallback={<PageLoader />}>
-                    <ExamRoomPage />
+                    <ExamTogether />
                   </Suspense>
                 } />
                 <Route path="/exam-room/create" element={

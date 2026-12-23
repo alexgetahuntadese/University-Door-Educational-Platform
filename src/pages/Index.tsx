@@ -1,3 +1,4 @@
+import { EXAM_TOGETHER_URL } from "@/lib/examTogetherUrl";
 import { motion, memo } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
@@ -65,8 +66,9 @@ const menuItems: MenuDef[] = [
       "border-violet-500/35 bg-gradient-to-br from-violet-500/18 via-slate-950/90 to-slate-950 hover:border-violet-400/50",
   },
   {
-    title: "Timed Online Exam Practice",
-    route: "/exam-room",
+    title: "Timed Online Exam Room",
+    route: EXAM_TOGETHER_URL,
+    external: true,
     description: "Build exam readiness with timed practice sessions in the online Exam Room.",
     icon: DoorOpen,
     gridClass: "lg:col-span-2 min-h-[200px]",

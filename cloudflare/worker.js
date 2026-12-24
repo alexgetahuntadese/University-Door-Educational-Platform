@@ -128,6 +128,16 @@ export class RoomDurableObject {
     if (!room) return json({ error: "Room not found. Check the code and try again." }, 404);
 
     if (path === "/room" && request.method === "GET") {
+      if (room.session.status === "in_progress" && !room.session.self_paced && Array.isArray(room.answerKeys)) {
+        room.session.self_paced = true;
+        for (const player of room.participants) {
+          let index = 0;
+          while (index < room.answerKeys.length && room.answers.some((answer) =>
+            answer.participant_id === player.id && answer.question_index === index)) index += 1;
+          player.question_index = index;
+        }
+        await this.state.storage.put("room", room);
+      }
       room.participants.sort((a, b) => b.score - a.score || a.joined_at.localeCompare(b.joined_at));
       return json({ session: room.session, participants: room.participants });
     }
@@ -215,8 +225,10 @@ export class RoomDurableObject {
       });
       if (correct) participant.score += 10;
       if (room.session.self_paced) {
-        participant.question_index = questionIndex + 1;
         const count = Array.isArray(room.answerKeys) ? room.answerKeys.length : Number(room.session.question_count ?? 0);
+        let next = questionIndex + 1;
+        while (next < count && room.answers.some((answer) => answer.participant_id === participant.id && answer.question_index === next)) next += 1;
+        participant.question_index = next;
         if (count > 0 && room.participants.every((item) => (item.question_index ?? 0) >= count)) {
           room.session.status = "completed";
         }

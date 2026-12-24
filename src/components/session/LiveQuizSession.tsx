@@ -14,10 +14,11 @@ interface LiveQuizSessionProps {
   onAnswer: (selectedAnswer: string, isCorrect: boolean) => void;
   hasAnswered: boolean;
   pending?: boolean;
+  initialSelection?: string | null;
 }
 
-const LiveQuizSession = ({ question, onAnswer, hasAnswered, pending = false }: LiveQuizSessionProps) => {
-  const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
+const LiveQuizSession = ({ question, onAnswer, hasAnswered, pending = false, initialSelection = null }: LiveQuizSessionProps) => {
+  const [selectedAnswer, setSelectedAnswer] = useState<string | null>(initialSelection);
 
   const handleSelect = (option: string) => {
     if (hasAnswered || pending) return;
@@ -73,7 +74,7 @@ const LiveQuizSession = ({ question, onAnswer, hasAnswered, pending = false }: L
         
         {hasAnswered && (
           <div className="text-center text-white/60 mt-4">
-            {selectedAnswer === question.correctAnswer 
+            {selectedAnswer === null ? "Answer recorded" : selectedAnswer === question.correctAnswer
               ? "🎉 Correct! +10 points" 
               : "❌ Wrong answer"}
           </div>

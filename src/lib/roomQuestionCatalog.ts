@@ -1,4 +1,5 @@
 import { grade9Subjects } from "@/data/grade9Subjects";
+import { isScoreableQuestion } from "@/lib/questionIntegrity";
 
 export type RoomSource = "chapter" | "matric" | "predicted" | "mixed";
 export type RoomQuestion = {
@@ -34,7 +35,8 @@ function collect(value: unknown, chapter = "", difficulty = ""): RoomQuestion[] 
     const answer = item.correct ?? item.correctAnswer;
     const correctAnswer = typeof answer === "number" ? item.options[answer] : answer;
     if (!item.question.trim() || item.question.length > 2000 || typeof correctAnswer !== "string" || !correctAnswer || !item.options.includes(correctAnswer) || item.options.length < 2 || item.options.length > 10 || !item.options.every((o: unknown) => typeof o === "string" && o.length <= 500)) return [];
-    return [{ question: item.question, options: item.options, correctAnswer, chapter, difficulty: String(item.difficulty ?? difficulty).toLowerCase() }];
+    const normalized = { question: item.question, options: item.options, correctAnswer, chapter, difficulty: String(item.difficulty ?? difficulty).toLowerCase() };
+    return isScoreableQuestion(normalized) ? [normalized] : [];
   }
   return Object.entries(item).flatMap(([key, child]) => {
     const level = ["easy", "medium", "hard"].includes(key.toLowerCase());
@@ -81,7 +83,8 @@ export async function loadRoomQuestions(grade: string, subject: string, source: 
   for (let i = 0; i < Math.max(0, ...groups.map((g) => g.length)); i++) {
     for (const group of groups) {
       const q = group[i];
-      if (q && !seen.has(q.question.trim())) { seen.add(q.question.trim()); result.push(q); }
+      const key = q && JSON.stringify([q.question.trim(), [...q.options].sort()]);
+      if (q && !seen.has(key)) { seen.add(key); result.push(q); }
     }
   }
   return result;

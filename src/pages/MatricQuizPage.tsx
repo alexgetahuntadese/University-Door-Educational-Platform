@@ -8,6 +8,7 @@ import { ArrowLeft, CheckCircle2, XCircle, ChevronRight, Clock, Target, Brain, L
 import { getMatricQuestions, getMatricSubjectsForYear, MatricExamQuestion } from '@/data/matricExams';
 import TopBar from '@/components/TopBar';
 import { shuffleIndexedQuestionOptions } from '@/lib/quizUtils';
+import { isScoreableQuestion } from '@/lib/questionIntegrity';
 import { useQuestionScroll } from '@/hooks/useQuestionScroll';
 
 const MatricQuizPage = () => {
@@ -18,7 +19,7 @@ const MatricQuizPage = () => {
   const streamLabel = streamKey === 'social' ? 'Social Science' : 'Natural Science';
   const [shuffleRun, setShuffleRun] = useState(0);
   const questions = useMemo(
-    () => getMatricQuestions(yearNum, streamKey, subject ?? '').map(shuffleIndexedQuestionOptions),
+    () => getMatricQuestions(yearNum, streamKey, subject ?? '').filter((q) => isScoreableQuestion(q, true)).map(shuffleIndexedQuestionOptions),
     [yearNum, streamKey, subject, shuffleRun]
   );
   const scoreableQuestions = questions.filter((question) => question.correctAnswer >= 0).length;

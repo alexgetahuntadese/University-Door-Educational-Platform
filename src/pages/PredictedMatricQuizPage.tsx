@@ -8,6 +8,7 @@ import { ArrowLeft, CheckCircle2, XCircle, ChevronRight, Clock, Target, Brain, L
 import { MatricExamQuestion } from '@/data/matricExams';
 import TopBar from '@/components/TopBar';
 import { shuffleIndexedQuestionOptions } from '@/lib/quizUtils';
+import { isScoreableQuestion } from '@/lib/questionIntegrity';
 import { useQuestionScroll } from '@/hooks/useQuestionScroll';
 
 // Lazy load question data to reduce initial bundle size
@@ -88,7 +89,7 @@ const PredictedMatricQuizPage = () => {
 
   useEffect(() => {
     getPredictedQuestions(streamKey, subject ?? '').then(data => {
-      setQuestions(data.map(shuffleIndexedQuestionOptions));
+      setQuestions(data.filter((q) => isScoreableQuestion(q, true)).map(shuffleIndexedQuestionOptions));
     });
   }, [streamKey, subject]);
 

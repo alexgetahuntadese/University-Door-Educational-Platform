@@ -12,6 +12,7 @@ import {
   submitAnswer
 } from "@/lib/sessionUtils";
 import { getQuestionsForQuiz } from "@/lib/quizUtils";
+import type { RoomQuestion } from "@/lib/roomQuestionCatalog";
 import LiveQuizSession from "@/components/session/LiveQuizSession";
 import ExamCountdown from "@/components/session/ExamCountdown";
 import SelfPacedQuiz from "@/components/session/SelfPacedQuiz";
@@ -59,6 +60,7 @@ const SessionPageContent = () => {
 
   const [session, setSession] = useState<Session | null>(null);
   const [participants, setParticipants] = useState<Participant[]>([]);
+  const [roomQuestions, setRoomQuestions] = useState<{ sessionId: string; questions: RoomQuestion[] } | null>(null);
   const [participantId] = useState<string | null>(() => sessionStorage.getItem('participantId'));
   const [hasAnswered, setHasAnswered] = useState(false);
   const finishKey = `exam-finished:${sessionCode ?? ""}:${participantId ?? ""}`;
@@ -74,6 +76,7 @@ const SessionPageContent = () => {
   const isHost = Boolean(participants.some((participant) => participant.id === participantId && participant.is_host));
   const questions = useMemo(() => {
     if (!session) return [];
+    if (roomQuestions?.sessionId === session.id) return roomQuestions.questions;
     return getQuestionsForQuiz(
       Number.parseInt(session.grade, 10),
       session.subject,
@@ -81,7 +84,7 @@ const SessionPageContent = () => {
       session.difficulty,
       session.session_code,
     ).slice(0, 10);
-  }, [session?.id, session?.grade, session?.subject, session?.chapter_id, session?.difficulty, session?.session_code]);
+  }, [session?.id, session?.grade, session?.subject, session?.chapter_id, session?.difficulty, session?.session_code, roomQuestions]);
   const isParticipant = Boolean(participants.some((participant) => participant.id === participantId));
 
   const refreshData = useCallback(async () => {
@@ -93,7 +96,7 @@ const SessionPageContent = () => {
 
     const requestVersion = ++refreshVersion.current;
     try {
-      const { session: currentSession, participants: currentParticipants } = await getSessionRoomState(sessionCode);
+      const { session: currentSession, participants: currentParticipants, questions: savedQuestions } = await getSessionRoomState(sessionCode);
       if (requestVersion !== refreshVersion.current) return;
       if (!currentSession) {
         setSession(null);
@@ -104,6 +107,7 @@ const SessionPageContent = () => {
       }
 
       setSession(currentSession);
+      if (savedQuestions) setRoomQuestions((previous) => previous?.sessionId === currentSession.id ? previous : { sessionId: currentSession.id, questions: savedQuestions });
       setParticipants(currentParticipants);
       setRoomError(null);
     } catch (error) {

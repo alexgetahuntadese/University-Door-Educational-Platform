@@ -53,6 +53,7 @@ export default {
           subject: input.subject.trim(),
           chapter_id: String(input.chapterId ?? "all").slice(0, 80),
           difficulty: String(input.difficulty ?? "all").toLowerCase(),
+          ...(input.questionSource && { question_source: input.questionSource }),
           current_question_index: 0,
           self_paced: input.selfPaced === true,
           duration_minutes: input.durationMinutes ?? 0,
@@ -139,7 +140,9 @@ export class RoomDurableObject {
         await this.state.storage.put("room", room);
       }
       room.participants.sort((a, b) => b.score - a.score || a.joined_at.localeCompare(b.joined_at));
-      return json({ session: room.session, participants: room.participants });
+      const questions = Array.isArray(room.answerKeys) && room.answerKeys.every((q) => Array.isArray(q.options))
+        ? room.answerKeys : undefined;
+      return json({ session: room.session, participants: room.participants, questions });
     }
 
     if (path === "/join" && request.method === "POST") {
@@ -267,14 +270,18 @@ function validRoomSetup(input) {
       entry.question.length <= 2000 &&
       typeof entry.correctAnswer === "string" &&
       entry.correctAnswer.length > 0 &&
-      entry.correctAnswer.length <= 500
+      entry.correctAnswer.length <= 500 &&
+      (entry.options === undefined || (Array.isArray(entry.options) && entry.options.length >= 2 &&
+        entry.options.length <= 10 && entry.options.every((o) => typeof o === "string" && o.length <= 500) &&
+        entry.options.includes(entry.correctAnswer)))
     )
   );
   return Boolean(
     input &&
       (input.durationMinutes === undefined || [0, 5, 10, 15, 20, 30, 45, 60, 90, 120].includes(input.durationMinutes)) &&
       validName(input.hostName) &&
-      ["10", "11", "12"].includes(String(input.grade)) &&
+      ["9", "10", "11", "12"].includes(String(input.grade)) &&
+      (input.questionSource === undefined || ["chapter", "matric", "predicted", "mixed"].includes(input.questionSource)) &&
       typeof input.subject === "string" &&
       input.subject.trim().length > 0 &&
       input.subject.trim().length <= 80 &&

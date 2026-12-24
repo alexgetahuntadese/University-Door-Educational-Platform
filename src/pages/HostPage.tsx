@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -8,7 +8,7 @@ import { ArrowLeft, Users } from "lucide-react";
 import { createSession, sharedRoomsUnavailable, sharedRoomsMessage } from "@/lib/sessionUtils";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/i18n/LanguageContext";
-import { getAvailableQuizSubjects, getQuestionsForQuiz } from "@/lib/quizUtils";
+import { loadRoomQuestions, roomSubjects, type RoomQuestion, type RoomSource } from "@/lib/roomQuestionCatalog";
 import TopBar from "@/components/TopBar";
 import { usePageTitle } from "@/hooks/usePageTitle";
 
@@ -19,17 +19,35 @@ const HostPage = () => {
   const [hostName, setHostName] = useState("");
   const [grade, setGrade] = useState("12");
   const [subject, setSubject] = useState("");
+  const [source, setSource] = useState<RoomSource>("chapter");
+  const [chapter, setChapter] = useState("all");
+  const [pool, setPool] = useState<RoomQuestion[]>([]);
+  const [loadingQuestions, setLoadingQuestions] = useState(false);
+  const [loadError, setLoadError] = useState(false);
   const [difficulty, setDifficulty] = useState("all");
   const [duration, setDuration] = useState("15");
   const [isCreating, setIsCreating] = useState(false);
 
-  const grades = ["10", "11", "12"];
-  const subjects = useMemo(() => getAvailableQuizSubjects(Number(grade)), [grade]);
+  const grades = source === "matric" || source === "predicted" ? ["12"] : ["9", "10", "11", "12"];
+  const subjects = useMemo(() => roomSubjects(grade, source), [grade, source]);
   const difficulties = ["all", "easy", "medium", "hard"];
-  const questionCount = useMemo(
-    () => getQuestionsForQuiz(Number(grade), subject, "all", difficulty).length,
-    [grade, subject, difficulty],
-  );
+  useEffect(() => {
+    let active = true;
+    setPool([]);
+    setChapter("all");
+    setLoadError(false);
+    if (!subject) { setLoadingQuestions(false); return; }
+    setLoadingQuestions(true);
+    loadRoomQuestions(grade, subject, source).then((questions) => {
+      if (active) setPool(questions);
+    }).catch(() => { if (active) setLoadError(true); }).finally(() => { if (active) setLoadingQuestions(false); });
+    return () => { active = false; };
+  }, [grade, subject, source]);
+  const chapters = useMemo(() => [...new Set(pool.map((q) => q.chapter).filter(Boolean))] as string[], [pool]);
+  const matching = useMemo(() => pool.filter((q) =>
+    (chapter === "all" || q.chapter === chapter) &&
+    (difficulty === "all" || !q.difficulty || q.difficulty === difficulty)), [pool, chapter, difficulty]);
+  const questionCount = matching.length;
 
   usePageTitle("Create an Exam Room");
 
@@ -40,7 +58,7 @@ const HostPage = () => {
 
   const handleCreateSession = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!hostName.trim() || !grade || !subject || questionCount === 0) {
+    if (!hostName.trim() || !grade || !subject || loadingQuestions || questionCount === 0) {
       toast({
         title: t('host.missingFields'),
         description: t('host.fillRequired'),
@@ -55,9 +73,10 @@ const HostPage = () => {
         hostName.trim(),
         grade,
         subject,
-        "all",
+        chapter,
         difficulty,
-        Number(duration)
+        Number(duration),
+        { source, questions: matching }
       );
       
       sessionStorage.setItem('participantId', participant.id);
@@ -114,6 +133,22 @@ const HostPage = () => {
             </div>
 
             <div>
+              <label className="text-sm text-white/80 mb-2 block">Question source</label>
+              <Select value={source} onValueChange={(value: RoomSource) => {
+                setSource(value); setSubject(""); setDifficulty("all");
+                if (value === "matric" || value === "predicted") setGrade("12");
+              }}>
+                <SelectTrigger className="bg-white/10 border-white/20 text-white"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="chapter">Grade and chapter questions</SelectItem>
+                  <SelectItem value="matric">Past matric questions</SelectItem>
+                  <SelectItem value="predicted">2018 predicted matric questions</SelectItem>
+                  <SelectItem value="mixed">Mix all available sources</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div>
               <label className="text-sm text-white/80 mb-2 block">{t('common.grade')}</label>
               <Select value={grade} onValueChange={handleGradeChange}>
                 <SelectTrigger className="bg-white/10 border-white/20 text-white">
@@ -126,6 +161,19 @@ const HostPage = () => {
                 </SelectContent>
               </Select>
             </div>
+
+            {source !== "mixed" && chapters.length > 0 && (
+              <div>
+                <label className="text-sm text-white/80 mb-2 block">{source === "chapter" ? "Chapter" : "Paper or stream"}</label>
+                <Select value={chapter} onValueChange={setChapter}>
+                  <SelectTrigger className="bg-white/10 border-white/20 text-white"><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All</SelectItem>
+                    {chapters.map((name) => <SelectItem key={name} value={name}>{name}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </div>
+            )}
 
             <div>
               <label className="text-sm text-white/80 mb-2 block">{t('common.subject')}</label>
@@ -153,6 +201,7 @@ const HostPage = () => {
                   ))}
                 </SelectContent>
               </Select>
+              <p className="mt-1 text-xs text-white/60">Questions without a difficulty label remain available.</p>
             </div>
 
             <div>
@@ -172,12 +221,12 @@ const HostPage = () => {
             </div>
 
             <p className="text-sm text-white/55">
-              {subject ? `${questionCount} questions available` : "Choose a subject to see available questions."}
+              {loadingQuestions ? "Loading questions…" : loadError ? "Could not load questions. Change the selection to retry." : subject ? `${questionCount} questions available · up to 10 per room` : "Choose a subject to see available questions."}
             </p>
 
             <Button
               type="submit"
-              disabled={sharedRoomsUnavailable || isCreating || !hostName.trim() || !subject || questionCount === 0}
+              disabled={sharedRoomsUnavailable || isCreating || loadingQuestions || !hostName.trim() || !subject || questionCount === 0}
               className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-semibold py-3"
             >
               {isCreating ? t('host.creating') : t('host.createSession')}

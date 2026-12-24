@@ -1,4 +1,5 @@
 import { getQuestionsForQuiz } from "@/lib/quizUtils";
+import { selectRoomQuestions, type RoomQuestion, type RoomSource } from "@/lib/roomQuestionCatalog";
 
 export type SessionStatus = "waiting" | "in_progress" | "completed";
 
@@ -11,6 +12,8 @@ export interface Session {
   subject: string;
   chapter_id: string;
   difficulty: string;
+  question_source?: RoomSource;
+  questions?: RoomQuestion[];
   current_question_index: number;
   self_paced?: boolean;
   duration_minutes?: number;
@@ -94,20 +97,22 @@ export const createSession = async (
   chapterId: string,
   difficulty: string,
   durationMinutes = 15,
+  selection?: { source: RoomSource; questions: RoomQuestion[] },
 ) => {
   if (sharedRoomsUnavailable) throw new Error(sharedRoomsMessage);
   if (isCloudflareRoomsConfigured) {
     for (let attempt = 0; attempt < 5; attempt += 1) {
       const sessionCode = generateSessionCode();
-      const answerKeys = getQuestionsForQuiz(Number(grade), subject, chapterId, difficulty, sessionCode)
-        .slice(0, 10)
-        .map(({ question, correctAnswer }) => ({ question, correctAnswer }));
+      const answerKeys = selection
+        ? selectRoomQuestions(selection.questions, sessionCode)
+        : getQuestionsForQuiz(Number(grade), subject, chapterId, difficulty, sessionCode)
+          .slice(0, 10).map(({ question, correctAnswer, options }) => ({ question, correctAnswer, options }));
       if (answerKeys.length === 0) throw new Error("No questions are available for this exam setup.");
 
       try {
         return await roomRequest<{ session: Session; participant: Participant }>("", {
           method: "POST",
-          body: JSON.stringify({ hostName, grade, subject, chapterId, difficulty, sessionCode, answerKeys, selfPaced: true, durationMinutes }),
+          body: JSON.stringify({ hostName, grade, subject, chapterId, difficulty, sessionCode, answerKeys, questionSource: selection?.source, selfPaced: true, durationMinutes }),
         });
       } catch (error) {
         if ((error as Error & { status?: number }).status !== 409) throw error;
@@ -127,6 +132,8 @@ export const createSession = async (
     subject,
     chapter_id: chapterId,
     difficulty,
+    question_source: selection?.source,
+    questions: selection ? selectRoomQuestions(selection.questions, generateSessionCode()) : undefined,
     current_question_index: 0,
     self_paced: true,
     duration_minutes: durationMinutes,
@@ -179,10 +186,10 @@ export const getSessionParticipants = async (sessionCode: string): Promise<Parti
   return getLocalParticipants().filter((participant) => participant.session_id === session?.id).sort((a, b) => b.score - a.score);
 };
 
-export const getSessionRoomState = async (sessionCode: string): Promise<{ session: Session | null; participants: Participant[] }> => {
+export const getSessionRoomState = async (sessionCode: string): Promise<{ session: Session | null; participants: Participant[]; questions?: RoomQuestion[] }> => {
   if (sharedRoomsUnavailable) throw new Error(sharedRoomsMessage);
   if (isCloudflareRoomsConfigured) {
-    return roomRequest<{ session: Session | null; participants: Participant[] }>(`/${sessionCode.trim().toUpperCase()}`);
+    return roomRequest<{ session: Session | null; participants: Participant[]; questions?: RoomQuestion[] }>(`/${sessionCode.trim().toUpperCase()}`);
   }
 
   const sessions = getLocalSessions();
@@ -194,7 +201,7 @@ export const getSessionRoomState = async (sessionCode: string): Promise<{ sessio
   const participants = session
     ? getLocalParticipants().filter((participant) => participant.session_id === session.id).sort((a, b) => b.score - a.score)
     : [];
-  return { session, participants };
+  return { session, participants, questions: session?.questions };
 };
 
 const updateSession = async (sessionCode: string, action: string, participantId: string, payload: object = {}) => {

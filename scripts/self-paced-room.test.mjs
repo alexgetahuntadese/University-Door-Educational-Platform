@@ -2,6 +2,24 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { RoomDurableObject } from "../cloudflare/worker.js";
 
+test("room retains the exact selected questions for every participant", async () => {
+  const values = new Map();
+  const room = new RoomDurableObject({ storage: {
+    get: async (key) => values.get(key),
+    put: async (key, value) => values.set(key, value),
+    setAlarm: async () => {},
+  } });
+  const questions = [{ question: "Which number is even?", options: ["3", "4"], correctAnswer: "4", source: "predicted" }];
+  await room.fetch(new Request("https://room.internal/create", {
+    method: "POST", body: JSON.stringify({
+      session: { id: "s", status: "waiting", question_source: "mixed" },
+      participant: { id: "host", score: 0 }, answerKeys: questions, expiresAt: Date.now() + 86400000,
+    }),
+  }));
+  const state = await (await room.fetch(new Request("https://room.internal/room"))).json();
+  assert.deepEqual(state.questions, questions);
+});
+
 test("shared rooms migrate to individual progress without moving other players", async () => {
   const values = new Map();
   const storage = {

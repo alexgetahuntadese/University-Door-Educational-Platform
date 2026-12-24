@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "dev:rooms": "npx wrangler dev --config cloudflare/wrangler.jsonc",
-    "deploy:rooms": "npx wrangler deploy --config cloudflare/wrangler.jsonc"
+    "deploy:rooms": "npx wrangler deploy cloudflare/worker.js --config=cloudflare/wrangler.jsonc"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",

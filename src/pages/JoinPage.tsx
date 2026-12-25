@@ -38,7 +38,7 @@ const JoinPage = () => {
       return;
     }
     if (normalizedName.length > ROOM_NAME_MAX_LENGTH) {
-      setJoinError("Use up to 10 characters for your name.");
+      setJoinError("Use up to 20 characters for your name, including spaces.");
       return;
     }
 
@@ -125,7 +125,7 @@ const JoinPage = () => {
                 autoComplete="nickname"
                 className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
               />
-              <p className="mt-1 text-xs text-white/60">Up to 10 characters.</p>
+              <p className="mt-1 text-xs text-white/60">Up to 20 characters, including spaces.</p>
             </div>
 
             {joinError && (

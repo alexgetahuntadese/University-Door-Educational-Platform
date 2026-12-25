@@ -9,7 +9,30 @@ export type RoomQuestion = {
   chapter?: string;
   difficulty?: string;
   source?: "chapter" | "matric" | "predicted";
+  year?: string;
+  stream?: "natural" | "social";
+  questionType?: string;
 };
+export type RoomFilters = { year: string; stream: string; chapter: string; difficulty: string; questionType: string };
+export const emptyRoomFilters: RoomFilters = { year: "all", stream: "all", chapter: "all", difficulty: "all", questionType: "all" };
+export const questionTypeLabels: Record<string, string> = {
+  "multiple-choice": "Multiple choice", "true-false": "True or false", "fill-blank": "Fill in the blank",
+  matching: "Matching", "word-puzzle": "Word puzzle", "drag-drop": "Drag and drop",
+};
+const filterValue = (q: RoomQuestion, key: keyof RoomFilters) => q[key] || "unlabeled";
+export function filterRoomQuestions(pool: RoomQuestion[], filters: RoomFilters): RoomQuestion[] {
+  return pool.filter((q) => (Object.keys(filters) as (keyof RoomFilters)[])
+    .every((key) => filters[key] === "all" || filterValue(q, key) === filters[key]));
+}
+export function roomFilterOptions(pool: RoomQuestion[], key: keyof RoomFilters): string[] {
+  return [...new Set(pool.map((q) => filterValue(q, key)))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+}
+export function roomQuestionId(q: RoomQuestion): string {
+  return JSON.stringify([q.source, q.year, q.stream, q.chapter, q.question, q.options]);
+}
+export function roomQuestionContentId(q: RoomQuestion): string {
+  return JSON.stringify([q.question.trim(), [...q.options].sort()]);
+}
 
 const gradeFiles: Record<string, Record<string, string>> = {
   "10": { Mathematics: "MathematicsQuestions", Physics: "PhysicsQuestions", Chemistry: "ChemistryQuestions", Biology: "BiologyQuestions", English: "EnglishQuestions", "Civic Education": "CivicsQuestions", Geography: "GeographyQuestions", History: "HistoryQuestions", Amharic: "AmharicQuestions", Economics: "EconomicsQuestions" },
@@ -35,8 +58,14 @@ function collect(value: unknown, chapter = "", difficulty = ""): RoomQuestion[] 
     const answer = item.correct ?? item.correctAnswer;
     const correctAnswer = typeof answer === "number" ? item.options[answer] : answer;
     if (!item.question.trim() || item.question.length > 2000 || typeof correctAnswer !== "string" || !correctAnswer || !item.options.includes(correctAnswer) || item.options.length < 2 || item.options.length > 10 || !item.options.every((o: unknown) => typeof o === "string" && o.length <= 500)) return [];
-    const normalized = { question: item.question, options: item.options, correctAnswer, chapter, difficulty: String(item.difficulty ?? difficulty).toLowerCase() };
-    return isScoreableQuestion(normalized) ? [normalized] : [];
+    const normalized: RoomQuestion = {
+      question: item.question, options: item.options, correctAnswer,
+      chapter: chapter || (typeof item.chapter === "string" ? item.chapter : ""),
+      difficulty: String(item.difficulty ?? difficulty).toLowerCase(),
+      questionType: typeof item.questionType === "string" && item.questionType ? item.questionType
+        : item.options.length === 2 && item.options.every((o: string) => /^(true|false)$/i.test(o.trim())) ? "true-false" : "multiple-choice",
+    };
+    return isScoreableQuestion(normalized, true) ? [normalized] : [];
   }
   return Object.entries(item).flatMap(([key, child]) => {
     const level = ["easy", "medium", "hard"].includes(key.toLowerCase());
@@ -62,9 +91,9 @@ export async function loadRoomQuestions(grade: string, subject: string, source: 
     return (await Promise.all(files.map(async ([path, load]) => {
       const name = path.split("/").pop()!.replace(".ts", "");
       const year = name.slice(6, 10);
-      const stream = name.includes("Social") ? "Social Science" : "Natural Science";
+      const stream = name.includes("Social") ? "social" : "natural";
       const data = await load() as Record<string, unknown>;
-      return collect(data[name], `${year} · ${stream}`);
+      return collect(data[name]).map((q) => ({ ...q, year, stream: stream as "natural" | "social" }));
     }))).flat();
   };
   const predicted = async () => {
@@ -72,7 +101,8 @@ export async function loadRoomQuestions(grade: string, subject: string, source: 
     const data = await import("@/data/predicted2018MatricQuestions");
     const suffix = subjectKey(subject).replace("Mathematics", "Math").replace("Scholastic Aptitude Test", "ScholasticAptitude").replace(/\s/g, "");
     return ["Natural", "Social"].flatMap((stream) => collect(
-      (data as Record<string, unknown>)[`predicted2018${stream}${suffix}Questions`], `2018 predicted · ${stream}`));
+      (data as Record<string, unknown>)[`predicted2018${stream}${suffix}Questions`])
+      .map((q) => ({ ...q, year: "2018", stream: stream.toLowerCase() as "natural" | "social" })));
   };
   const names: ("chapter" | "matric" | "predicted")[] = source === "mixed" ? ["chapter", "matric", "predicted"] : [source];
   const groups = await Promise.all(names.map(async (name) =>
@@ -83,7 +113,7 @@ export async function loadRoomQuestions(grade: string, subject: string, source: 
   for (let i = 0; i < Math.max(0, ...groups.map((g) => g.length)); i++) {
     for (const group of groups) {
       const q = group[i];
-      const key = q && JSON.stringify([q.question.trim(), [...q.options].sort()]);
+      const key = q && JSON.stringify([q.source, q.year, q.stream, q.chapter, q.question.trim(), [...q.options].sort()]);
       if (q && !seen.has(key)) { seen.add(key); result.push(q); }
     }
   }
@@ -96,7 +126,14 @@ export function selectRoomQuestions(pool: RoomQuestion[], seed: string, count = 
     for (let i = 0; i < value.length; i++) { h ^= value.charCodeAt(i); h = Math.imul(h, 16777619); }
     return h >>> 0;
   };
-  const ordered = [...pool].sort((a, b) => hash(seed + a.question) - hash(seed + b.question) || a.question.localeCompare(b.question));
+  const seen = new Set<string>();
+  const unique = pool.filter((q) => {
+    const key = roomQuestionContentId(q);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  const ordered = unique.sort((a, b) => hash(seed + a.question) - hash(seed + b.question) || a.question.localeCompare(b.question));
   const first = [...new Set(ordered.map((q) => q.source))].map((source) => ordered.find((q) => q.source === source)!);
   return [...first, ...ordered.filter((q) => !first.includes(q))].slice(0, count);
 }

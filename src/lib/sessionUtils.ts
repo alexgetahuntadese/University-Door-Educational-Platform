@@ -2,7 +2,7 @@ import { getQuestionsForQuiz } from "@/lib/quizUtils";
 import { selectRoomQuestions, type RoomQuestion, type RoomSource } from "@/lib/roomQuestionCatalog";
 
 export type SessionStatus = "waiting" | "in_progress" | "completed";
-export const ROOM_NAME_MAX_LENGTH = 10;
+export const ROOM_NAME_MAX_LENGTH = 20;
 
 export interface Session {
   id: string;
@@ -98,14 +98,14 @@ export const createSession = async (
   chapterId: string,
   difficulty: string,
   durationMinutes = 15,
-  selection?: { source: RoomSource; questions: RoomQuestion[] },
+  selection?: { source: RoomSource; questions: RoomQuestion[]; count?: number },
 ) => {
   if (sharedRoomsUnavailable) throw new Error(sharedRoomsMessage);
   if (isCloudflareRoomsConfigured) {
     for (let attempt = 0; attempt < 5; attempt += 1) {
       const sessionCode = generateSessionCode();
       const answerKeys = selection
-        ? selectRoomQuestions(selection.questions, sessionCode)
+        ? selectRoomQuestions(selection.questions, sessionCode, selection.count ?? 10)
         : getQuestionsForQuiz(Number(grade), subject, chapterId, difficulty, sessionCode)
           .slice(0, 10).map(({ question, correctAnswer, options }) => ({ question, correctAnswer, options }));
       if (answerKeys.length === 0) throw new Error("No questions are available for this exam setup.");
@@ -134,7 +134,7 @@ export const createSession = async (
     chapter_id: chapterId,
     difficulty,
     question_source: selection?.source,
-    questions: selection ? selectRoomQuestions(selection.questions, generateSessionCode()) : undefined,
+    questions: selection ? selectRoomQuestions(selection.questions, generateSessionCode(), selection.count ?? 10) : undefined,
     current_question_index: 0,
     self_paced: true,
     duration_minutes: durationMinutes,

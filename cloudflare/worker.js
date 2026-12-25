@@ -36,7 +36,7 @@ export default {
     if (url.pathname === "/api/rooms" && request.method === "POST") {
       const input = await request.json().catch(() => null);
       if (!validRoomSetup(input)) {
-        return json({ error: "Enter a name of up to 10 characters, a grade, and a subject to create a room." }, 400, request);
+        return json({ error: "Enter a name of up to 20 characters, a grade, and a subject to create a room." }, 400, request);
       }
 
       const requestedCode = input.sessionCode?.toUpperCase();
@@ -147,7 +147,7 @@ export class RoomDurableObject {
 
     if (path === "/join" && request.method === "POST") {
       if (room.session.status !== "waiting") return json({ error: "This exam has already started." }, 409);
-      if (!validName(input?.playerName)) return json({ error: "Enter a name of up to 10 characters to join." }, 400);
+      if (!validName(input?.playerName)) return json({ error: "Enter a name of up to 20 characters to join." }, 400);
       if (room.participants.length >= 200) return json({ error: "This room is full." }, 409);
       const participant = {
         id: crypto.randomUUID(), session_id: room.session.id,
@@ -254,7 +254,7 @@ export class RoomDurableObject {
 }
 
 function validName(value) {
-  return typeof value === "string" && value.trim().length > 0 && value.trim().length <= 10;
+  return typeof value === "string" && value.trim().length > 0 && value.length <= 20;
 }
 
 function validRoomSetup(input) {

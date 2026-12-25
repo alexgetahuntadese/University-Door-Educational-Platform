@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { loadRoomQuestions, roomSubjects, selectRoomQuestions } from "../src/lib/roomQuestionCatalog.ts";
+import { loadRoomQuestions, roomSubjects, selectRoomQuestions, filterRoomQuestions, emptyRoomFilters, roomFilterOptions } from "../src/lib/roomQuestionCatalog.ts";
 
 test("grade and chapter banks include valid multiple-choice questions", async () => {
   for (const [grade, subject] of [["9", "Mathematics"], ["10", "Biology"], ["11", "Mathematics"], ["12", "Mathematics"]]) {
@@ -30,4 +30,15 @@ test("every offered grade chapter subject has questions", async () => {
     }
   }
   assert.deepEqual(empty, []);
+});
+
+test("paper year, stream and question format filters select matching questions", async () => {
+  const questions = await loadRoomQuestions("12", "Mathematics", "mixed");
+  assert.ok(roomFilterOptions(questions, "year").includes("2017"));
+  assert.ok(roomFilterOptions(questions, "year").includes("2018"));
+  const selected = filterRoomQuestions(questions, { ...emptyRoomFilters, year: "2017", stream: "social", questionType: "multiple-choice" });
+  assert.ok(selected.length > 0);
+  assert.ok(selected.every((q) => q.year === "2017" && q.stream === "social" && q.questionType === "multiple-choice"));
+  const chapter = await loadRoomQuestions("9", "Mathematics", "chapter");
+  assert.ok(roomFilterOptions(chapter, "questionType").length > 0);
 });

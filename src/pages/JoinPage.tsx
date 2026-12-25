@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { ArrowLeft, LogIn } from "lucide-react";
-import { joinSession, sharedRoomsUnavailable, sharedRoomsMessage } from "@/lib/sessionUtils";
+import { joinSession, sharedRoomsUnavailable, sharedRoomsMessage, ROOM_NAME_MAX_LENGTH } from "@/lib/sessionUtils";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/i18n/LanguageContext";
 import TopBar from "@/components/TopBar";
@@ -35,6 +35,10 @@ const JoinPage = () => {
     }
     if (!normalizedName) {
       setJoinError(t('join.fillBoth'));
+      return;
+    }
+    if (normalizedName.length > ROOM_NAME_MAX_LENGTH) {
+      setJoinError("Use up to 10 characters for your name.");
       return;
     }
 
@@ -114,13 +118,14 @@ const JoinPage = () => {
                 placeholder={t('host.enterName')}
                 value={playerName}
                 onChange={(e) => {
-                  setPlayerName(e.target.value);
+                  setPlayerName(e.target.value.slice(0, ROOM_NAME_MAX_LENGTH));
                   setJoinError(null);
                 }}
-                maxLength={40}
+                maxLength={ROOM_NAME_MAX_LENGTH}
                 autoComplete="nickname"
                 className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
               />
+              <p className="mt-1 text-xs text-white/60">Up to 10 characters.</p>
             </div>
 
             {joinError && (

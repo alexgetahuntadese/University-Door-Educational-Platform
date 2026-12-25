@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ArrowLeft, Users } from "lucide-react";
-import { createSession, sharedRoomsUnavailable, sharedRoomsMessage } from "@/lib/sessionUtils";
+import { createSession, sharedRoomsUnavailable, sharedRoomsMessage, ROOM_NAME_MAX_LENGTH } from "@/lib/sessionUtils";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { loadRoomQuestions, roomSubjects, type RoomQuestion, type RoomSource } from "@/lib/roomQuestionCatalog";
@@ -58,6 +58,10 @@ const HostPage = () => {
 
   const handleCreateSession = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (hostName.trim().length > ROOM_NAME_MAX_LENGTH) {
+      toast({ title: "Name is too long", description: "Use up to 10 characters.", variant: "destructive" });
+      return;
+    }
     if (!hostName.trim() || !grade || !subject || loadingQuestions || questionCount === 0) {
       toast({
         title: t('host.missingFields'),
@@ -125,11 +129,12 @@ const HostPage = () => {
               <Input
                 placeholder={t('host.enterName')}
                 value={hostName}
-                onChange={(e) => setHostName(e.target.value)}
-                maxLength={40}
+                onChange={(e) => setHostName(e.target.value.slice(0, ROOM_NAME_MAX_LENGTH))}
+                maxLength={ROOM_NAME_MAX_LENGTH}
                 autoComplete="nickname"
                 className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
               />
+              <p className="mt-1 text-xs text-white/60">Up to 10 characters.</p>
             </div>
 
             <div>

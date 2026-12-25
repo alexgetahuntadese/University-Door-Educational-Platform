@@ -2,6 +2,7 @@ import { getQuestionsForQuiz } from "@/lib/quizUtils";
 import { selectRoomQuestions, type RoomQuestion, type RoomSource } from "@/lib/roomQuestionCatalog";
 
 export type SessionStatus = "waiting" | "in_progress" | "completed";
+export const ROOM_NAME_MAX_LENGTH = 10;
 
 export interface Session {
   id: string;
